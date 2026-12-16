@@ -20,8 +20,9 @@ public record Destination
     /// <summary>
     /// The type of resource used for the publishing destination. Currently, only Amazon S3 buckets are supported.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("DestinationType")]
-    public string DestinationType { get; } = "S3";
+    public string DestinationType { get; private init; } = "S3";
 
     /// <summary>
     /// The status of the publishing destination.

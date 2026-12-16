@@ -12,6 +12,7 @@ Accessor: `client.Association` · Source: `src/AmazonGuardduty/Api/Association.c
 - **Signature**: `DeleteCustomDetectionRuleAssociation(DeleteCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RuleId`, `AssociationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteCustomDetectionRuleAssociationError>> DeleteCustomDetectionRuleAssociationAsResult(DeleteCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCustomDetectionRuleAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Association` · Source: `src/AmazonGuardduty/Api/Association.c
 - **Signature**: `GetCustomDetectionRuleAssociation(GetCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RuleId`, `AssociationId`
 - **Returns**: `GetCustomDetectionRuleAssociationResponse`
+- **Result**: `Task<ApiResult<GetCustomDetectionRuleAssociationResponse, GetCustomDetectionRuleAssociationError>> GetCustomDetectionRuleAssociationAsResult(GetCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCustomDetectionRuleAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Association` · Source: `src/AmazonGuardduty/Api/Association.c
 - **Signature**: `UpdateCustomDetectionRuleAssociation(UpdateCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RuleId`, `AssociationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateCustomDetectionRuleAssociationError>> UpdateCustomDetectionRuleAssociationAsResult(UpdateCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCustomDetectionRuleAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

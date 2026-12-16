@@ -12,6 +12,7 @@ Accessor: `client.Threatentityset` · Source: `src/AmazonGuardduty/Api/Threatent
 - **Signature**: `CreateThreatEntitySet(CreateThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateThreatEntitySetResponse`
+- **Result**: `Task<ApiResult<CreateThreatEntitySetResponse, CreateThreatEntitySetError>> CreateThreatEntitySetAsResult(CreateThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateThreatEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Threatentityset` · Source: `src/AmazonGuardduty/Api/Threatent
 - **Signature**: `DeleteThreatEntitySet(DeleteThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `ThreatEntitySetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteThreatEntitySetError>> DeleteThreatEntitySetAsResult(DeleteThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteThreatEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Threatentityset` · Source: `src/AmazonGuardduty/Api/Threatent
 - **Signature**: `GetThreatEntitySet(GetThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `ThreatEntitySetId`
 - **Returns**: `GetThreatEntitySetResponse`
+- **Result**: `Task<ApiResult<GetThreatEntitySetResponse, GetThreatEntitySetError>> GetThreatEntitySetAsResult(GetThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetThreatEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Threatentityset` · Source: `src/AmazonGuardduty/Api/Threatent
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListThreatEntitySetsResponse`
+- **Result**: `Task<ApiResult<ListThreatEntitySetsResponse, ListThreatEntitySetsError>> ListThreatEntitySetsAsResult(ListThreatEntitySetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListThreatEntitySetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.Threatentityset` · Source: `src/AmazonGuardduty/Api/Threatent
 - **Signature**: `UpdateThreatEntitySet(UpdateThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `ThreatEntitySetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateThreatEntitySetError>> UpdateThreatEntitySetAsResult(UpdateThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateThreatEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

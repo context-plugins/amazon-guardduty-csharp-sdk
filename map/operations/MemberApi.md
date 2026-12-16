@@ -12,6 +12,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `CreateMembers2(CreateMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateMembersResponse`
+- **Result**: `Task<ApiResult<CreateMembersResponse, CreateMembers2Error>> CreateMembers2AsResult(CreateMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `DeleteMembers2(DeleteMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `DeleteMembersResponse`
+- **Result**: `Task<ApiResult<DeleteMembersResponse, DeleteMembers2Error>> DeleteMembers2AsResult(DeleteMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `DisassociateMembers2(DisassociateMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `DisassociateMembersResponse`
+- **Result**: `Task<ApiResult<DisassociateMembersResponse, DisassociateMembers2Error>> DisassociateMembers2AsResult(DisassociateMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `GetMemberDetectors2(GetMemberDetectors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMemberDetectorsResponse`
+- **Result**: `Task<ApiResult<GetMemberDetectorsResponse, GetMemberDetectors2Error>> GetMemberDetectors2AsResult(GetMemberDetectors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMemberDetectors2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -84,6 +88,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `GetMembers2(GetMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMembersResponse`
+- **Result**: `Task<ApiResult<GetMembersResponse, GetMembers2Error>> GetMembers2AsResult(GetMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +107,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `InviteMembers2(InviteMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `InviteMembersResponse`
+- **Result**: `Task<ApiResult<InviteMembersResponse, InviteMembers2Error>> InviteMembers2AsResult(InviteMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InviteMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -121,6 +127,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `onlyAssociated` ← `OnlyAssociated`
 - **Returns**: `ListMembersResponse`
+- **Result**: `Task<ApiResult<ListMembersResponse, ListMembers2Error>> ListMembers2AsResult(ListMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -138,6 +145,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `StartMonitoringMembers2(StartMonitoringMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `StartMonitoringMembersResponse`
+- **Result**: `Task<ApiResult<StartMonitoringMembersResponse, StartMonitoringMembers2Error>> StartMonitoringMembers2AsResult(StartMonitoringMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMonitoringMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -156,6 +164,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `StopMonitoringMembers2(StopMonitoringMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `StopMonitoringMembersResponse`
+- **Result**: `Task<ApiResult<StopMonitoringMembersResponse, StopMonitoringMembers2Error>> StopMonitoringMembers2AsResult(StopMonitoringMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopMonitoringMembers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -174,6 +183,7 @@ Accessor: `client.MemberApi` · Source: `src/AmazonGuardduty/Api/MemberApi.cs` �
 - **Signature**: `UpdateMemberDetectors2(UpdateMemberDetectors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `UpdateMemberDetectorsResponse`
+- **Result**: `Task<ApiResult<UpdateMemberDetectorsResponse, UpdateMemberDetectors2Error>> UpdateMemberDetectors2AsResult(UpdateMemberDetectors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMemberDetectors2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.InvitationApi` · Source: `src/AmazonGuardduty/Api/InvitationA
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeclineInvitations(DeclineInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DeclineInvitationsResponse`
+- **Result**: `Task<ApiResult<DeclineInvitationsResponse, DeclineInvitationsError>> DeclineInvitationsAsResult(DeclineInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeclineInvitationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.InvitationApi` · Source: `src/AmazonGuardduty/Api/InvitationA
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteInvitations(DeleteInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DeleteInvitationsResponse`
+- **Result**: `Task<ApiResult<DeleteInvitationsResponse, DeleteInvitationsError>> DeleteInvitationsAsResult(DeleteInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteInvitationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.InvitationApi` · Source: `src/AmazonGuardduty/Api/InvitationA
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetInvitationsCount(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetInvitationsCountResponse`
+- **Result**: `Task<ApiResult<GetInvitationsCountResponse, GetInvitationsCountError>> GetInvitationsCountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInvitationsCountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.InvitationApi` · Source: `src/AmazonGuardduty/Api/InvitationA
 - **Signature**: `ListInvitations(ListInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListInvitationsResponse`
+- **Result**: `Task<ApiResult<ListInvitationsResponse, ListInvitationsError>> ListInvitationsAsResult(ListInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInvitationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

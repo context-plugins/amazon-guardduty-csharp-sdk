@@ -12,6 +12,7 @@ Accessor: `client.Filter` · Source: `src/AmazonGuardduty/Api/Filter.cs` · 5 op
 - **Signature**: `CreateFilter2(CreateFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateFilterResponse`
+- **Result**: `Task<ApiResult<CreateFilterResponse, CreateFilter2Error>> CreateFilter2AsResult(CreateFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFilter2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Filter` · Source: `src/AmazonGuardduty/Api/Filter.cs` · 5 op
 - **Signature**: `DeleteFilter2(DeleteFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `FilterName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteFilter2Error>> DeleteFilter2AsResult(DeleteFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFilter2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Filter` · Source: `src/AmazonGuardduty/Api/Filter.cs` · 5 op
 - **Signature**: `GetFilter2(GetFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `FilterName`
 - **Returns**: `GetFilterResponse`
+- **Result**: `Task<ApiResult<GetFilterResponse, GetFilter2Error>> GetFilter2AsResult(GetFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFilter2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Filter` · Source: `src/AmazonGuardduty/Api/Filter.cs` · 5 op
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListFiltersResponse`
+- **Result**: `Task<ApiResult<ListFiltersResponse, ListFilters2Error>> ListFilters2AsResult(ListFilters2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFilters2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.Filter` · Source: `src/AmazonGuardduty/Api/Filter.cs` · 5 op
 - **Signature**: `UpdateFilter2(UpdateFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `FilterName`
 - **Returns**: `UpdateFilterResponse`
+- **Result**: `Task<ApiResult<UpdateFilterResponse, UpdateFilter2Error>> UpdateFilter2AsResult(UpdateFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFilter2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

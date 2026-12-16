@@ -11,6 +11,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateCustomDetectionRuleAssociation(CreateCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateCustomDetectionRuleAssociationResponse`
+- **Result**: `Task<ApiResult<CreateCustomDetectionRuleAssociationResponse, CreateCustomDetectionRuleAssociationError>> CreateCustomDetectionRuleAssociationAsResult(CreateCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCustomDetectionRuleAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateCustomDetectionRuleOrgConfiguration(CreateCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateCustomDetectionRuleOrgConfigurationError>> CreateCustomDetectionRuleOrgConfigurationAsResult(CreateCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCustomDetectionRuleOrgConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
   - required: `RuleId`, `Mode`
 - **Query params (wire ← C#)**: `mode` ← `Mode`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteCustomDetectionRuleOrgConfigurationError>> DeleteCustomDetectionRuleOrgConfigurationAsResult(DeleteCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCustomDetectionRuleOrgConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
 - **Signature**: `GetCustomDetectionRule(GetCustomDetectionRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RuleId`
 - **Returns**: `GetCustomDetectionRuleResponse`
+- **Result**: `Task<ApiResult<GetCustomDetectionRuleResponse, GetCustomDetectionRuleError>> GetCustomDetectionRuleAsResult(GetCustomDetectionRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCustomDetectionRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
   - required: `RuleId`, `Mode`
 - **Query params (wire ← C#)**: `mode` ← `Mode`
 - **Returns**: `GetCustomDetectionRuleOrgConfigurationResponse`
+- **Result**: `Task<ApiResult<GetCustomDetectionRuleOrgConfigurationResponse, GetCustomDetectionRuleOrgConfigurationError>> GetCustomDetectionRuleOrgConfigurationAsResult(GetCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCustomDetectionRuleOrgConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +117,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
 - **Signature**: `ListCustomDetectionRuleAssociations(ListCustomDetectionRuleAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `ruleId` ← `RuleId`, `mode` ← `Mode`
 - **Returns**: `ListCustomDetectionRuleAssociationsResponse`
+- **Result**: `Task<ApiResult<ListCustomDetectionRuleAssociationsResponse, ListCustomDetectionRuleAssociationsError>> ListCustomDetectionRuleAssociationsAsResult(ListCustomDetectionRuleAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCustomDetectionRuleAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +137,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
 - **Signature**: `ListCustomDetectionRuleOrgConfigurations(ListCustomDetectionRuleOrgConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `status` ← `Status`
 - **Returns**: `ListCustomDetectionRuleOrgConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListCustomDetectionRuleOrgConfigurationsResponse, ListCustomDetectionRuleOrgConfigurationsError>> ListCustomDetectionRuleOrgConfigurationsAsResult(ListCustomDetectionRuleOrgConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCustomDetectionRuleOrgConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -149,6 +156,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCustomDetectionRules(ListCustomDetectionRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCustomDetectionRulesResponse`
+- **Result**: `Task<ApiResult<ListCustomDetectionRulesResponse, ListCustomDetectionRulesError>> ListCustomDetectionRulesAsResult(ListCustomDetectionRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCustomDetectionRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -168,6 +176,7 @@ Accessor: `client.CustomDetectionRule` · Source: `src/AmazonGuardduty/Api/Custo
 - **Signature**: `UpdateCustomDetectionRuleOrgConfiguration(UpdateCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RuleId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateCustomDetectionRuleOrgConfigurationError>> UpdateCustomDetectionRuleOrgConfigurationAsResult(UpdateCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCustomDetectionRuleOrgConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -9,8 +9,9 @@ public record CloudDetails
     /// <summary>
     /// The cloud provider. Currently, only AWS is supported.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Provider")]
-    public string Provider { get; } = "AWS";
+    public string Provider { get; private init; } = "AWS";
 
     /// <summary>
     /// The Amazon Web Services Region in which the investigated resource resides.

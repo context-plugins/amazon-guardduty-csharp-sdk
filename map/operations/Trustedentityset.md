@@ -12,6 +12,7 @@ Accessor: `client.Trustedentityset` · Source: `src/AmazonGuardduty/Api/Trustede
 - **Signature**: `CreateTrustedEntitySet(CreateTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateTrustedEntitySetResponse`
+- **Result**: `Task<ApiResult<CreateTrustedEntitySetResponse, CreateTrustedEntitySetError>> CreateTrustedEntitySetAsResult(CreateTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTrustedEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Trustedentityset` · Source: `src/AmazonGuardduty/Api/Trustede
 - **Signature**: `DeleteTrustedEntitySet(DeleteTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `TrustedEntitySetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteTrustedEntitySetError>> DeleteTrustedEntitySetAsResult(DeleteTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTrustedEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Trustedentityset` · Source: `src/AmazonGuardduty/Api/Trustede
 - **Signature**: `GetTrustedEntitySet(GetTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `TrustedEntitySetId`
 - **Returns**: `GetTrustedEntitySetResponse`
+- **Result**: `Task<ApiResult<GetTrustedEntitySetResponse, GetTrustedEntitySetError>> GetTrustedEntitySetAsResult(GetTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTrustedEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Trustedentityset` · Source: `src/AmazonGuardduty/Api/Trustede
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListTrustedEntitySetsResponse`
+- **Result**: `Task<ApiResult<ListTrustedEntitySetsResponse, ListTrustedEntitySetsError>> ListTrustedEntitySetsAsResult(ListTrustedEntitySetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTrustedEntitySetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.Trustedentityset` · Source: `src/AmazonGuardduty/Api/Trustede
 - **Signature**: `UpdateTrustedEntitySet(UpdateTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `TrustedEntitySetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateTrustedEntitySetError>> UpdateTrustedEntitySetAsResult(UpdateTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTrustedEntitySetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

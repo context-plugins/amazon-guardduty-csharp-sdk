@@ -12,6 +12,7 @@ Accessor: `client.Findings` · Source: `src/AmazonGuardduty/Api/Findings.cs` · 
 - **Signature**: `ArchiveFindings2(ArchiveFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, ArchiveFindings2Error>> ArchiveFindings2AsResult(ArchiveFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveFindings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Findings` · Source: `src/AmazonGuardduty/Api/Findings.cs` · 
 - **Signature**: `CreateSampleFindings2(CreateSampleFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateSampleFindings2Error>> CreateSampleFindings2AsResult(CreateSampleFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSampleFindings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Findings` · Source: `src/AmazonGuardduty/Api/Findings.cs` · 
 - **Signature**: `GetFindings2(GetFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetFindingsResponse`
+- **Result**: `Task<ApiResult<GetFindingsResponse, GetFindings2Error>> GetFindings2AsResult(GetFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFindings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Findings` · Source: `src/AmazonGuardduty/Api/Findings.cs` · 
 - **Signature**: `GetFindingsStatistics2(GetFindingsStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetFindingsStatisticsResponse`
+- **Result**: `Task<ApiResult<GetFindingsStatisticsResponse, GetFindingsStatistics2Error>> GetFindingsStatistics2AsResult(GetFindingsStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFindingsStatistics2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,6 +86,7 @@ Accessor: `client.Findings` · Source: `src/AmazonGuardduty/Api/Findings.cs` · 
 - **Signature**: `ListFindings2(ListFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `ListFindingsResponse`
+- **Result**: `Task<ApiResult<ListFindingsResponse, ListFindings2Error>> ListFindings2AsResult(ListFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFindings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,6 +105,7 @@ Accessor: `client.Findings` · Source: `src/AmazonGuardduty/Api/Findings.cs` · 
 - **Signature**: `UnarchiveFindings2(UnarchiveFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UnarchiveFindings2Error>> UnarchiveFindings2AsResult(UnarchiveFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnarchiveFindings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +123,7 @@ Accessor: `client.Findings` · Source: `src/AmazonGuardduty/Api/Findings.cs` · 
 - **Signature**: `UpdateFindingsFeedback2(UpdateFindingsFeedback2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateFindingsFeedback2Error>> UpdateFindingsFeedback2AsResult(UpdateFindingsFeedback2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFindingsFeedback2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

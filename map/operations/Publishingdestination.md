@@ -12,6 +12,7 @@ Accessor: `client.Publishingdestination` · Source: `src/AmazonGuardduty/Api/Pub
 - **Signature**: `CreatePublishingDestination2(CreatePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreatePublishingDestinationResponse`
+- **Result**: `Task<ApiResult<CreatePublishingDestinationResponse, CreatePublishingDestination2Error>> CreatePublishingDestination2AsResult(CreatePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePublishingDestination2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Publishingdestination` · Source: `src/AmazonGuardduty/Api/Pub
 - **Signature**: `DeletePublishingDestination2(DeletePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `DestinationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePublishingDestination2Error>> DeletePublishingDestination2AsResult(DeletePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePublishingDestination2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Publishingdestination` · Source: `src/AmazonGuardduty/Api/Pub
 - **Signature**: `DescribePublishingDestination2(DescribePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `DestinationId`
 - **Returns**: `DescribePublishingDestinationResponse`
+- **Result**: `Task<ApiResult<DescribePublishingDestinationResponse, DescribePublishingDestination2Error>> DescribePublishingDestination2AsResult(DescribePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePublishingDestination2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Publishingdestination` · Source: `src/AmazonGuardduty/Api/Pub
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPublishingDestinationsResponse`
+- **Result**: `Task<ApiResult<ListPublishingDestinationsResponse, ListPublishingDestinations2Error>> ListPublishingDestinations2AsResult(ListPublishingDestinations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPublishingDestinations2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.Publishingdestination` · Source: `src/AmazonGuardduty/Api/Pub
 - **Signature**: `UpdatePublishingDestination2(UpdatePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `DestinationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdatePublishingDestination2Error>> UpdatePublishingDestination2AsResult(UpdatePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePublishingDestination2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

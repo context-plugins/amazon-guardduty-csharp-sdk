@@ -12,6 +12,7 @@ Accessor: `client.AdministratorApi` · Source: `src/AmazonGuardduty/Api/Administ
 - **Signature**: `AcceptAdministratorInvitation(AcceptAdministratorInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AcceptAdministratorInvitationError>> AcceptAdministratorInvitationAsResult(AcceptAdministratorInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AcceptAdministratorInvitationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.AdministratorApi` · Source: `src/AmazonGuardduty/Api/Administ
 - **Signature**: `DisassociateFromAdministratorAccount(DisassociateFromAdministratorAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateFromAdministratorAccountError>> DisassociateFromAdministratorAccountAsResult(DisassociateFromAdministratorAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateFromAdministratorAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.AdministratorApi` · Source: `src/AmazonGuardduty/Api/Administ
 - **Signature**: `GetAdministratorAccount(GetAdministratorAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetAdministratorAccountResponse`
+- **Result**: `Task<ApiResult<GetAdministratorAccountResponse, GetAdministratorAccountError>> GetAdministratorAccountAsResult(GetAdministratorAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAdministratorAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.MasterApi` · Source: `src/AmazonGuardduty/Api/MasterApi.cs` �
 - **Signature**: `AcceptInvitation2(AcceptInvitation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AcceptInvitation2Error>> AcceptInvitation2AsResult(AcceptInvitation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AcceptInvitation2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.MasterApi` · Source: `src/AmazonGuardduty/Api/MasterApi.cs` �
 - **Signature**: `DisassociateFromMasterAccount2(DisassociateFromMasterAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateFromMasterAccount2Error>> DisassociateFromMasterAccount2AsResult(DisassociateFromMasterAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateFromMasterAccount2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.MasterApi` · Source: `src/AmazonGuardduty/Api/MasterApi.cs` �
 - **Signature**: `GetMasterAccount2(GetMasterAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMasterAccountResponse`
+- **Result**: `Task<ApiResult<GetMasterAccountResponse, GetMasterAccount2Error>> GetMasterAccount2AsResult(GetMasterAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMasterAccount2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

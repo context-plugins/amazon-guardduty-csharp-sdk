@@ -8,8 +8,9 @@ public record Activity
     /// <summary>
     /// The type of the observed activity.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "API_CALL";
+    public string Type { get; private init; } = "API_CALL";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Api")]

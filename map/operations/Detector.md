@@ -12,6 +12,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `AcceptAdministratorInvitation2(AcceptAdministratorInvitation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AcceptAdministratorInvitation2Error>> AcceptAdministratorInvitation2AsResult(AcceptAdministratorInvitation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AcceptAdministratorInvitation2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `AcceptInvitation(AcceptInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AcceptInvitationError>> AcceptInvitationAsResult(AcceptInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AcceptInvitationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `ArchiveFindings(ArchiveFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, ArchiveFindingsError>> ArchiveFindingsAsResult(ArchiveFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateDetector(CreateDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateDetectorResponse`
+- **Result**: `Task<ApiResult<CreateDetectorResponse, CreateDetectorError>> CreateDetectorAsResult(CreateDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `CreateFilter(CreateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateFilterResponse`
+- **Result**: `Task<ApiResult<CreateFilterResponse, CreateFilterError>> CreateFilterAsResult(CreateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -98,6 +103,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `CreateIpSet(CreateIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateIpSetResponse`
+- **Result**: `Task<ApiResult<CreateIpSetResponse, CreateIpSetError>> CreateIpSetAsResult(CreateIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIpSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +123,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `CreateMembers(CreateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateMembersResponse`
+- **Result**: `Task<ApiResult<CreateMembersResponse, CreateMembersError>> CreateMembersAsResult(CreateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -135,6 +142,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `CreatePublishingDestination(CreatePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreatePublishingDestinationResponse`
+- **Result**: `Task<ApiResult<CreatePublishingDestinationResponse, CreatePublishingDestinationError>> CreatePublishingDestinationAsResult(CreatePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePublishingDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -153,6 +161,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `CreateSampleFindings(CreateSampleFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateSampleFindingsError>> CreateSampleFindingsAsResult(CreateSampleFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSampleFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -170,6 +179,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `CreateThreatIntelSet(CreateThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `CreateThreatIntelSetResponse`
+- **Result**: `Task<ApiResult<CreateThreatIntelSetResponse, CreateThreatIntelSetError>> CreateThreatIntelSetAsResult(CreateThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateThreatIntelSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -189,6 +199,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DeleteDetector(DeleteDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteDetectorError>> DeleteDetectorAsResult(DeleteDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -205,6 +216,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DeleteFilter(DeleteFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `FilterName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteFilterError>> DeleteFilterAsResult(DeleteFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -221,6 +233,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DeleteIpSet(DeleteIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `IpSetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteIpSetError>> DeleteIpSetAsResult(DeleteIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIpSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +250,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DeleteMembers(DeleteMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `DeleteMembersResponse`
+- **Result**: `Task<ApiResult<DeleteMembersResponse, DeleteMembersError>> DeleteMembersAsResult(DeleteMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -255,6 +269,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DeletePublishingDestination(DeletePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `DestinationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePublishingDestinationError>> DeletePublishingDestinationAsResult(DeletePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePublishingDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -271,6 +286,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DeleteThreatIntelSet(DeleteThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `ThreatIntelSetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteThreatIntelSetError>> DeleteThreatIntelSetAsResult(DeleteThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteThreatIntelSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -287,6 +303,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DescribeMalwareScans(DescribeMalwareScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `DescribeMalwareScansResponse`
+- **Result**: `Task<ApiResult<DescribeMalwareScansResponse, DescribeMalwareScansError>> DescribeMalwareScansAsResult(DescribeMalwareScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMalwareScansError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -306,6 +323,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `DescribeOrganizationConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeOrganizationConfigurationResponse, DescribeOrganizationConfiguration2Error>> DescribeOrganizationConfiguration2AsResult(DescribeOrganizationConfiguration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeOrganizationConfiguration2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -323,6 +341,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DescribePublishingDestination(DescribePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `DestinationId`
 - **Returns**: `DescribePublishingDestinationResponse`
+- **Result**: `Task<ApiResult<DescribePublishingDestinationResponse, DescribePublishingDestinationError>> DescribePublishingDestinationAsResult(DescribePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePublishingDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -340,6 +359,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DisassociateFromAdministratorAccount2(DisassociateFromAdministratorAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateFromAdministratorAccount2Error>> DisassociateFromAdministratorAccount2AsResult(DisassociateFromAdministratorAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateFromAdministratorAccount2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -356,6 +376,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DisassociateFromMasterAccount(DisassociateFromMasterAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateFromMasterAccountError>> DisassociateFromMasterAccountAsResult(DisassociateFromMasterAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateFromMasterAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -372,6 +393,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `DisassociateMembers(DisassociateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `DisassociateMembersResponse`
+- **Result**: `Task<ApiResult<DisassociateMembersResponse, DisassociateMembersError>> DisassociateMembersAsResult(DisassociateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -390,6 +412,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetAdministratorAccount2(GetAdministratorAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetAdministratorAccountResponse`
+- **Result**: `Task<ApiResult<GetAdministratorAccountResponse, GetAdministratorAccount2Error>> GetAdministratorAccount2AsResult(GetAdministratorAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAdministratorAccount2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -407,6 +430,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetCoverageStatistics(GetCoverageStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetCoverageStatisticsResponse`
+- **Result**: `Task<ApiResult<GetCoverageStatisticsResponse, GetCoverageStatisticsError>> GetCoverageStatisticsAsResult(GetCoverageStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCoverageStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -425,6 +449,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetDetector(GetDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetDetectorResponse`
+- **Result**: `Task<ApiResult<GetDetectorResponse, GetDetectorError>> GetDetectorAsResult(GetDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -442,6 +467,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetFilter(GetFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `FilterName`
 - **Returns**: `GetFilterResponse`
+- **Result**: `Task<ApiResult<GetFilterResponse, GetFilterError>> GetFilterAsResult(GetFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -459,6 +485,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetFindings(GetFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetFindingsResponse`
+- **Result**: `Task<ApiResult<GetFindingsResponse, GetFindingsError>> GetFindingsAsResult(GetFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -477,6 +504,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetFindingsStatistics(GetFindingsStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetFindingsStatisticsResponse`
+- **Result**: `Task<ApiResult<GetFindingsStatisticsResponse, GetFindingsStatisticsError>> GetFindingsStatisticsAsResult(GetFindingsStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFindingsStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -495,6 +523,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetIpSet(GetIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `IpSetId`
 - **Returns**: `GetIpSetResponse`
+- **Result**: `Task<ApiResult<GetIpSetResponse, GetIpSetError>> GetIpSetAsResult(GetIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIpSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -512,6 +541,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetMalwareScanSettings(GetMalwareScanSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMalwareScanSettingsResponse`
+- **Result**: `Task<ApiResult<GetMalwareScanSettingsResponse, GetMalwareScanSettingsError>> GetMalwareScanSettingsAsResult(GetMalwareScanSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMalwareScanSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -529,6 +559,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetMasterAccount(GetMasterAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMasterAccountResponse`
+- **Result**: `Task<ApiResult<GetMasterAccountResponse, GetMasterAccountError>> GetMasterAccountAsResult(GetMasterAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMasterAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -546,6 +577,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetMemberDetectors(GetMemberDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMemberDetectorsResponse`
+- **Result**: `Task<ApiResult<GetMemberDetectorsResponse, GetMemberDetectorsError>> GetMemberDetectorsAsResult(GetMemberDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMemberDetectorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -564,6 +596,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetMembers(GetMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMembersResponse`
+- **Result**: `Task<ApiResult<GetMembersResponse, GetMembersError>> GetMembersAsResult(GetMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -582,6 +615,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetRemainingFreeTrialDays(GetRemainingFreeTrialDaysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetRemainingFreeTrialDaysResponse`
+- **Result**: `Task<ApiResult<GetRemainingFreeTrialDaysResponse, GetRemainingFreeTrialDaysError>> GetRemainingFreeTrialDaysAsResult(GetRemainingFreeTrialDaysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRemainingFreeTrialDaysError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -600,6 +634,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetThreatIntelSet(GetThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `ThreatIntelSetId`
 - **Returns**: `GetThreatIntelSetResponse`
+- **Result**: `Task<ApiResult<GetThreatIntelSetResponse, GetThreatIntelSetError>> GetThreatIntelSetAsResult(GetThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetThreatIntelSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -617,6 +652,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `GetUsageStatistics(GetUsageStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetUsageStatisticsResponse`
+- **Result**: `Task<ApiResult<GetUsageStatisticsResponse, GetUsageStatisticsError>> GetUsageStatisticsAsResult(GetUsageStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUsageStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -635,6 +671,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `InviteMembers(InviteMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `InviteMembersResponse`
+- **Result**: `Task<ApiResult<InviteMembersResponse, InviteMembersError>> InviteMembersAsResult(InviteMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InviteMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -653,6 +690,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `ListCoverage(ListCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `ListCoverageResponse`
+- **Result**: `Task<ApiResult<ListCoverageResponse, ListCoverageError>> ListCoverageAsResult(ListCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCoverageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -671,6 +709,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `ListDetectors(ListDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListDetectorsResponse`
+- **Result**: `Task<ApiResult<ListDetectorsResponse, ListDetectorsError>> ListDetectorsAsResult(ListDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDetectorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -689,6 +728,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListFiltersResponse`
+- **Result**: `Task<ApiResult<ListFiltersResponse, ListFiltersError>> ListFiltersAsResult(ListFiltersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFiltersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -706,6 +746,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `ListFindings(ListFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `ListFindingsResponse`
+- **Result**: `Task<ApiResult<ListFindingsResponse, ListFindingsError>> ListFindingsAsResult(ListFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -725,6 +766,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListIpSetsResponse`
+- **Result**: `Task<ApiResult<ListIpSetsResponse, ListIpSetsError>> ListIpSetsAsResult(ListIpSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIpSetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -743,6 +785,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `onlyAssociated` ← `OnlyAssociated`
 - **Returns**: `ListMembersResponse`
+- **Result**: `Task<ApiResult<ListMembersResponse, ListMembersError>> ListMembersAsResult(ListMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -761,6 +804,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPublishingDestinationsResponse`
+- **Result**: `Task<ApiResult<ListPublishingDestinationsResponse, ListPublishingDestinationsError>> ListPublishingDestinationsAsResult(ListPublishingDestinationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPublishingDestinationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -779,6 +823,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
   - required: `DetectorId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListThreatIntelSetsResponse`
+- **Result**: `Task<ApiResult<ListThreatIntelSetsResponse, ListThreatIntelSetsError>> ListThreatIntelSetsAsResult(ListThreatIntelSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListThreatIntelSetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -796,6 +841,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `StartMonitoringMembers(StartMonitoringMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `StartMonitoringMembersResponse`
+- **Result**: `Task<ApiResult<StartMonitoringMembersResponse, StartMonitoringMembersError>> StartMonitoringMembersAsResult(StartMonitoringMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMonitoringMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -814,6 +860,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `StopMonitoringMembers(StopMonitoringMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `StopMonitoringMembersResponse`
+- **Result**: `Task<ApiResult<StopMonitoringMembersResponse, StopMonitoringMembersError>> StopMonitoringMembersAsResult(StopMonitoringMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopMonitoringMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -832,6 +879,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UnarchiveFindings(UnarchiveFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UnarchiveFindingsError>> UnarchiveFindingsAsResult(UnarchiveFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnarchiveFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -849,6 +897,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateDetector(UpdateDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateDetectorError>> UpdateDetectorAsResult(UpdateDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -866,6 +915,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateFilter(UpdateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `FilterName`
 - **Returns**: `UpdateFilterResponse`
+- **Result**: `Task<ApiResult<UpdateFilterResponse, UpdateFilterError>> UpdateFilterAsResult(UpdateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -884,6 +934,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateFindingsFeedback(UpdateFindingsFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateFindingsFeedbackError>> UpdateFindingsFeedbackAsResult(UpdateFindingsFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFindingsFeedbackError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -901,6 +952,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateIpSet(UpdateIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `IpSetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateIpSetError>> UpdateIpSetAsResult(UpdateIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateIpSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -919,6 +971,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateMalwareScanSettings(UpdateMalwareScanSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateMalwareScanSettingsError>> UpdateMalwareScanSettingsAsResult(UpdateMalwareScanSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMalwareScanSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -936,6 +989,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateMemberDetectors(UpdateMemberDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `UpdateMemberDetectorsResponse`
+- **Result**: `Task<ApiResult<UpdateMemberDetectorsResponse, UpdateMemberDetectorsError>> UpdateMemberDetectorsAsResult(UpdateMemberDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMemberDetectorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -954,6 +1008,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateOrganizationConfiguration2(UpdateOrganizationConfiguration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateOrganizationConfiguration2Error>> UpdateOrganizationConfiguration2AsResult(UpdateOrganizationConfiguration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateOrganizationConfiguration2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -971,6 +1026,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdatePublishingDestination(UpdatePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `DestinationId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdatePublishingDestinationError>> UpdatePublishingDestinationAsResult(UpdatePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePublishingDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -988,6 +1044,7 @@ Accessor: `client.Detector` · Source: `src/AmazonGuardduty/Api/Detector.cs` · 
 - **Signature**: `UpdateThreatIntelSet(UpdateThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`, `ThreatIntelSetId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateThreatIntelSetError>> UpdateThreatIntelSetAsResult(UpdateThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateThreatIntelSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

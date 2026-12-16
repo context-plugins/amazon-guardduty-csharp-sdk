@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Signature**: `GetCoverageStatistics2(GetCoverageStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetCoverageStatisticsResponse`
+- **Result**: `Task<ApiResult<GetCoverageStatisticsResponse, GetCoverageStatistics2Error>> GetCoverageStatistics2AsResult(GetCoverageStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCoverageStatistics2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Signature**: `GetMalwareScanSettings2(GetMalwareScanSettings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetMalwareScanSettingsResponse`
+- **Result**: `Task<ApiResult<GetMalwareScanSettingsResponse, GetMalwareScanSettings2Error>> GetMalwareScanSettings2AsResult(GetMalwareScanSettings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMalwareScanSettings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetOrganizationStatistics(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetOrganizationStatisticsResponse`
+- **Result**: `Task<ApiResult<GetOrganizationStatisticsResponse, GetOrganizationStatisticsError>> GetOrganizationStatisticsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOrganizationStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Signature**: `GetRemainingFreeTrialDays2(GetRemainingFreeTrialDays2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetRemainingFreeTrialDaysResponse`
+- **Result**: `Task<ApiResult<GetRemainingFreeTrialDaysResponse, GetRemainingFreeTrialDays2Error>> GetRemainingFreeTrialDays2AsResult(GetRemainingFreeTrialDays2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRemainingFreeTrialDays2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Signature**: `GetUsageStatistics2(GetUsageStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `GetUsageStatisticsResponse`
+- **Result**: `Task<ApiResult<GetUsageStatisticsResponse, GetUsageStatistics2Error>> GetUsageStatistics2AsResult(GetUsageStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUsageStatistics2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -98,6 +103,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Signature**: `ListCoverage2(ListCoverage2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `ListCoverageResponse`
+- **Result**: `Task<ApiResult<ListCoverageResponse, ListCoverage2Error>> ListCoverage2AsResult(ListCoverage2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCoverage2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +121,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `SendObjectMalwareScan(SendObjectMalwareScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, SendObjectMalwareScanError>> SendObjectMalwareScanAsResult(SendObjectMalwareScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendObjectMalwareScanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -133,6 +140,7 @@ Accessor: `client.Operations` · Source: `src/AmazonGuardduty/Api/Operations.cs`
 - **Signature**: `UpdateMalwareScanSettings2(UpdateMalwareScanSettings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DetectorId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateMalwareScanSettings2Error>> UpdateMalwareScanSettings2AsResult(UpdateMalwareScanSettings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMalwareScanSettings2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

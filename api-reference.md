@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,33 @@ catch (ApiException<DescribeOrganizationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Admin.DescribeOrganizationConfigurationAsResult(new DescribeOrganizationConfigurationRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeOrganizationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +97,8 @@ catch (ApiException<DescribeOrganizationConfigurationError> ex)
 **OnSuccess**: <code>[DescribeOrganizationConfigurationResponse](src/AmazonGuardduty/Models/DescribeOrganizationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DescribeOrganizationConfigurationError](src/AmazonGuardduty/Errors/DescribeOrganizationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeOrganizationConfigurationResponse, DescribeOrganizationConfigurationError&gt;&gt; DescribeOrganizationConfigurationAsResult(DescribeOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +147,30 @@ catch (ApiException<DisableOrganizationAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Admin.DisableOrganizationAdminAccountAsResult(new DisableOrganizationAdminAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +189,8 @@ catch (ApiException<DisableOrganizationAdminAccountError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DisableOrganizationAdminAccountError](src/AmazonGuardduty/Errors/DisableOrganizationAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisableOrganizationAdminAccountError&gt;&gt; DisableOrganizationAdminAccountAsResult(DisableOrganizationAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -184,6 +239,30 @@ catch (ApiException<EnableOrganizationAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Admin.EnableOrganizationAdminAccountAsResult(new EnableOrganizationAdminAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -202,6 +281,8 @@ catch (ApiException<EnableOrganizationAdminAccountError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[EnableOrganizationAdminAccountError](src/AmazonGuardduty/Errors/EnableOrganizationAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, EnableOrganizationAdminAccountError&gt;&gt; EnableOrganizationAdminAccountAsResult(EnableOrganizationAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -250,6 +331,30 @@ catch (ApiException<ListOrganizationAdminAccountsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Admin.ListOrganizationAdminAccountsAsResult(new ListOrganizationAdminAccountsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListOrganizationAdminAccountsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -268,6 +373,8 @@ catch (ApiException<ListOrganizationAdminAccountsError> ex)
 **OnSuccess**: <code>[ListOrganizationAdminAccountsResponse](src/AmazonGuardduty/Models/ListOrganizationAdminAccountsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListOrganizationAdminAccountsError](src/AmazonGuardduty/Errors/ListOrganizationAdminAccountsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListOrganizationAdminAccountsResponse, ListOrganizationAdminAccountsError&gt;&gt; ListOrganizationAdminAccountsAsResult(ListOrganizationAdminAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -319,6 +426,33 @@ catch (ApiException<UpdateOrganizationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Admin.UpdateOrganizationConfigurationAsResult(new UpdateOrganizationConfigurationRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -337,6 +471,8 @@ catch (ApiException<UpdateOrganizationConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateOrganizationConfigurationError](src/AmazonGuardduty/Errors/UpdateOrganizationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateOrganizationConfigurationError&gt;&gt; UpdateOrganizationConfigurationAsResult(UpdateOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +528,31 @@ catch (ApiException<AcceptAdministratorInvitationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdministratorApi.AcceptAdministratorInvitationAsResult(
+    new AcceptAdministratorInvitationRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +571,8 @@ catch (ApiException<AcceptAdministratorInvitationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[AcceptAdministratorInvitationError](src/AmazonGuardduty/Errors/AcceptAdministratorInvitationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AcceptAdministratorInvitationError&gt;&gt; AcceptAdministratorInvitationAsResult(AcceptAdministratorInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -459,6 +622,31 @@ catch (ApiException<DisassociateFromAdministratorAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdministratorApi.DisassociateFromAdministratorAccountAsResult(
+    new DisassociateFromAdministratorAccountRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -477,6 +665,8 @@ catch (ApiException<DisassociateFromAdministratorAccountError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DisassociateFromAdministratorAccountError](src/AmazonGuardduty/Errors/DisassociateFromAdministratorAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateFromAdministratorAccountError&gt;&gt; DisassociateFromAdministratorAccountAsResult(DisassociateFromAdministratorAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -528,6 +718,33 @@ catch (ApiException<GetAdministratorAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdministratorApi.GetAdministratorAccountAsResult(new GetAdministratorAccountRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAdministratorAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -546,6 +763,8 @@ catch (ApiException<GetAdministratorAccountError> ex)
 **OnSuccess**: <code>[GetAdministratorAccountResponse](src/AmazonGuardduty/Models/GetAdministratorAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetAdministratorAccountError](src/AmazonGuardduty/Errors/GetAdministratorAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAdministratorAccountResponse, GetAdministratorAccountError&gt;&gt; GetAdministratorAccountAsResult(GetAdministratorAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -603,6 +822,35 @@ catch (ApiException<DeleteCustomDetectionRuleAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.DeleteCustomDetectionRuleAssociationAsResult(
+    new DeleteCustomDetectionRuleAssociationRequest
+    {
+        RuleId = "some example string",
+        AssociationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -621,6 +869,8 @@ catch (ApiException<DeleteCustomDetectionRuleAssociationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteCustomDetectionRuleAssociationError](src/AmazonGuardduty/Errors/DeleteCustomDetectionRuleAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteCustomDetectionRuleAssociationError&gt;&gt; DeleteCustomDetectionRuleAssociationAsResult(DeleteCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -674,6 +924,35 @@ catch (ApiException<GetCustomDetectionRuleAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.GetCustomDetectionRuleAssociationAsResult(
+    new GetCustomDetectionRuleAssociationRequest
+    {
+        RuleId = "some example string",
+        AssociationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCustomDetectionRuleAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -692,6 +971,8 @@ catch (ApiException<GetCustomDetectionRuleAssociationError> ex)
 **OnSuccess**: <code>[GetCustomDetectionRuleAssociationResponse](src/AmazonGuardduty/Models/GetCustomDetectionRuleAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetCustomDetectionRuleAssociationError](src/AmazonGuardduty/Errors/GetCustomDetectionRuleAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCustomDetectionRuleAssociationResponse, GetCustomDetectionRuleAssociationError&gt;&gt; GetCustomDetectionRuleAssociationAsResult(GetCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -745,6 +1026,35 @@ catch (ApiException<UpdateCustomDetectionRuleAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.UpdateCustomDetectionRuleAssociationAsResult(
+    new UpdateCustomDetectionRuleAssociationRequest
+    {
+        RuleId = "some example string",
+        AssociationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -763,6 +1073,8 @@ catch (ApiException<UpdateCustomDetectionRuleAssociationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateCustomDetectionRuleAssociationError](src/AmazonGuardduty/Errors/UpdateCustomDetectionRuleAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateCustomDetectionRuleAssociationError&gt;&gt; UpdateCustomDetectionRuleAssociationAsResult(UpdateCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -816,6 +1128,31 @@ catch (ApiException<CreateCustomDetectionRuleAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.CreateCustomDetectionRuleAssociationAsResult(
+    new CreateCustomDetectionRuleAssociationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCustomDetectionRuleAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -834,6 +1171,8 @@ catch (ApiException<CreateCustomDetectionRuleAssociationError> ex)
 **OnSuccess**: <code>[CreateCustomDetectionRuleAssociationResponse](src/AmazonGuardduty/Models/CreateCustomDetectionRuleAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateCustomDetectionRuleAssociationError](src/AmazonGuardduty/Errors/CreateCustomDetectionRuleAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCustomDetectionRuleAssociationResponse, CreateCustomDetectionRuleAssociationError&gt;&gt; CreateCustomDetectionRuleAssociationAsResult(CreateCustomDetectionRuleAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -883,6 +1222,31 @@ catch (ApiException<CreateCustomDetectionRuleOrgConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.CreateCustomDetectionRuleOrgConfigurationAsResult(
+    new CreateCustomDetectionRuleOrgConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -901,6 +1265,8 @@ catch (ApiException<CreateCustomDetectionRuleOrgConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateCustomDetectionRuleOrgConfigurationError](src/AmazonGuardduty/Errors/CreateCustomDetectionRuleOrgConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateCustomDetectionRuleOrgConfigurationError&gt;&gt; CreateCustomDetectionRuleOrgConfigurationAsResult(CreateCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -954,6 +1320,35 @@ catch (ApiException<DeleteCustomDetectionRuleOrgConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.DeleteCustomDetectionRuleOrgConfigurationAsResult(
+    new DeleteCustomDetectionRuleOrgConfigurationRequest
+    {
+        RuleId = "some example string",
+        Mode = ModeVariantAqzxpl.Live,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -972,6 +1367,8 @@ catch (ApiException<DeleteCustomDetectionRuleOrgConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteCustomDetectionRuleOrgConfigurationError](src/AmazonGuardduty/Errors/DeleteCustomDetectionRuleOrgConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteCustomDetectionRuleOrgConfigurationError&gt;&gt; DeleteCustomDetectionRuleOrgConfigurationAsResult(DeleteCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1023,6 +1420,33 @@ catch (ApiException<GetCustomDetectionRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.GetCustomDetectionRuleAsResult(new GetCustomDetectionRuleRequest
+{
+    RuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCustomDetectionRuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1041,6 +1465,8 @@ catch (ApiException<GetCustomDetectionRuleError> ex)
 **OnSuccess**: <code>[GetCustomDetectionRuleResponse](src/AmazonGuardduty/Models/GetCustomDetectionRuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetCustomDetectionRuleError](src/AmazonGuardduty/Errors/GetCustomDetectionRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCustomDetectionRuleResponse, GetCustomDetectionRuleError&gt;&gt; GetCustomDetectionRuleAsResult(GetCustomDetectionRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1094,6 +1520,35 @@ catch (ApiException<GetCustomDetectionRuleOrgConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.GetCustomDetectionRuleOrgConfigurationAsResult(
+    new GetCustomDetectionRuleOrgConfigurationRequest
+    {
+        RuleId = "some example string",
+        Mode = ModeVariantAqzxpl.Live,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCustomDetectionRuleOrgConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1112,6 +1567,8 @@ catch (ApiException<GetCustomDetectionRuleOrgConfigurationError> ex)
 **OnSuccess**: <code>[GetCustomDetectionRuleOrgConfigurationResponse](src/AmazonGuardduty/Models/GetCustomDetectionRuleOrgConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetCustomDetectionRuleOrgConfigurationError](src/AmazonGuardduty/Errors/GetCustomDetectionRuleOrgConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCustomDetectionRuleOrgConfigurationResponse, GetCustomDetectionRuleOrgConfigurationError&gt;&gt; GetCustomDetectionRuleOrgConfigurationAsResult(GetCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1161,6 +1618,31 @@ catch (ApiException<ListCustomDetectionRuleAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.ListCustomDetectionRuleAssociationsAsResult(
+    new ListCustomDetectionRuleAssociationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCustomDetectionRuleAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1179,6 +1661,8 @@ catch (ApiException<ListCustomDetectionRuleAssociationsError> ex)
 **OnSuccess**: <code>[ListCustomDetectionRuleAssociationsResponse](src/AmazonGuardduty/Models/ListCustomDetectionRuleAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListCustomDetectionRuleAssociationsError](src/AmazonGuardduty/Errors/ListCustomDetectionRuleAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCustomDetectionRuleAssociationsResponse, ListCustomDetectionRuleAssociationsError&gt;&gt; ListCustomDetectionRuleAssociationsAsResult(ListCustomDetectionRuleAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1228,6 +1712,31 @@ catch (ApiException<ListCustomDetectionRuleOrgConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.ListCustomDetectionRuleOrgConfigurationsAsResult(
+    new ListCustomDetectionRuleOrgConfigurationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCustomDetectionRuleOrgConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1246,6 +1755,8 @@ catch (ApiException<ListCustomDetectionRuleOrgConfigurationsError> ex)
 **OnSuccess**: <code>[ListCustomDetectionRuleOrgConfigurationsResponse](src/AmazonGuardduty/Models/ListCustomDetectionRuleOrgConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListCustomDetectionRuleOrgConfigurationsError](src/AmazonGuardduty/Errors/ListCustomDetectionRuleOrgConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCustomDetectionRuleOrgConfigurationsResponse, ListCustomDetectionRuleOrgConfigurationsError&gt;&gt; ListCustomDetectionRuleOrgConfigurationsAsResult(ListCustomDetectionRuleOrgConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1294,6 +1805,30 @@ catch (ApiException<ListCustomDetectionRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.ListCustomDetectionRulesAsResult(new ListCustomDetectionRulesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCustomDetectionRulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1312,6 +1847,8 @@ catch (ApiException<ListCustomDetectionRulesError> ex)
 **OnSuccess**: <code>[ListCustomDetectionRulesResponse](src/AmazonGuardduty/Models/ListCustomDetectionRulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListCustomDetectionRulesError](src/AmazonGuardduty/Errors/ListCustomDetectionRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCustomDetectionRulesResponse, ListCustomDetectionRulesError&gt;&gt; ListCustomDetectionRulesAsResult(ListCustomDetectionRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1361,6 +1898,31 @@ catch (ApiException<UpdateCustomDetectionRuleOrgConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomDetectionRule.UpdateCustomDetectionRuleOrgConfigurationAsResult(
+    new UpdateCustomDetectionRuleOrgConfigurationRequest { RuleId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1379,6 +1941,8 @@ catch (ApiException<UpdateCustomDetectionRuleOrgConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateCustomDetectionRuleOrgConfigurationError](src/AmazonGuardduty/Errors/UpdateCustomDetectionRuleOrgConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateCustomDetectionRuleOrgConfigurationError&gt;&gt; UpdateCustomDetectionRuleOrgConfigurationAsResult(UpdateCustomDetectionRuleOrgConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1434,6 +1998,33 @@ catch (ApiException<AcceptAdministratorInvitation2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.AcceptAdministratorInvitation2AsResult(new AcceptAdministratorInvitation2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1452,6 +2043,8 @@ catch (ApiException<AcceptAdministratorInvitation2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[AcceptAdministratorInvitation2Error](src/AmazonGuardduty/Errors/AcceptAdministratorInvitation2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AcceptAdministratorInvitation2Error&gt;&gt; AcceptAdministratorInvitation2AsResult(AcceptAdministratorInvitation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1503,6 +2096,33 @@ catch (ApiException<AcceptInvitationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.AcceptInvitationAsResult(new AcceptInvitationRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1521,6 +2141,8 @@ catch (ApiException<AcceptInvitationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[AcceptInvitationError](src/AmazonGuardduty/Errors/AcceptInvitationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AcceptInvitationError&gt;&gt; AcceptInvitationAsResult(AcceptInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1572,6 +2194,33 @@ catch (ApiException<ArchiveFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ArchiveFindingsAsResult(new ArchiveFindingsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1590,6 +2239,8 @@ catch (ApiException<ArchiveFindingsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ArchiveFindingsError](src/AmazonGuardduty/Errors/ArchiveFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ArchiveFindingsError&gt;&gt; ArchiveFindingsAsResult(ArchiveFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1638,6 +2289,30 @@ catch (ApiException<CreateDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.CreateDetectorAsResult(new CreateDetectorRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDetectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1656,6 +2331,8 @@ catch (ApiException<CreateDetectorError> ex)
 **OnSuccess**: <code>[CreateDetectorResponse](src/AmazonGuardduty/Models/CreateDetectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateDetectorError](src/AmazonGuardduty/Errors/CreateDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDetectorResponse, CreateDetectorError&gt;&gt; CreateDetectorAsResult(CreateDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1704,6 +2381,30 @@ catch (ApiException<CreateFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.CreateFilterAsResult(new CreateFilterRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1722,6 +2423,8 @@ catch (ApiException<CreateFilterError> ex)
 **OnSuccess**: <code>[CreateFilterResponse](src/AmazonGuardduty/Models/CreateFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateFilterError](src/AmazonGuardduty/Errors/CreateFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFilterResponse, CreateFilterError&gt;&gt; CreateFilterAsResult(CreateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1770,6 +2473,30 @@ catch (ApiException<CreateIpSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.CreateIpSetAsResult(new CreateIpSetRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIpSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1788,6 +2515,8 @@ catch (ApiException<CreateIpSetError> ex)
 **OnSuccess**: <code>[CreateIpSetResponse](src/AmazonGuardduty/Models/CreateIpSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateIpSetError](src/AmazonGuardduty/Errors/CreateIpSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIpSetResponse, CreateIpSetError&gt;&gt; CreateIpSetAsResult(CreateIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1836,6 +2565,33 @@ catch (ApiException<CreateMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.CreateMembersAsResult(new CreateMembersRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1854,6 +2610,8 @@ catch (ApiException<CreateMembersError> ex)
 **OnSuccess**: <code>[CreateMembersResponse](src/AmazonGuardduty/Models/CreateMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateMembersError](src/AmazonGuardduty/Errors/CreateMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMembersResponse, CreateMembersError&gt;&gt; CreateMembersAsResult(CreateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1905,6 +2663,33 @@ catch (ApiException<CreatePublishingDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.CreatePublishingDestinationAsResult(new CreatePublishingDestinationRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePublishingDestinationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1923,6 +2708,8 @@ catch (ApiException<CreatePublishingDestinationError> ex)
 **OnSuccess**: <code>[CreatePublishingDestinationResponse](src/AmazonGuardduty/Models/CreatePublishingDestinationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreatePublishingDestinationError](src/AmazonGuardduty/Errors/CreatePublishingDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePublishingDestinationResponse, CreatePublishingDestinationError&gt;&gt; CreatePublishingDestinationAsResult(CreatePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1974,6 +2761,33 @@ catch (ApiException<CreateSampleFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.CreateSampleFindingsAsResult(new CreateSampleFindingsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1992,6 +2806,8 @@ catch (ApiException<CreateSampleFindingsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateSampleFindingsError](src/AmazonGuardduty/Errors/CreateSampleFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateSampleFindingsError&gt;&gt; CreateSampleFindingsAsResult(CreateSampleFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2043,6 +2859,33 @@ catch (ApiException<CreateThreatIntelSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.CreateThreatIntelSetAsResult(new CreateThreatIntelSetRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateThreatIntelSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2061,6 +2904,8 @@ catch (ApiException<CreateThreatIntelSetError> ex)
 **OnSuccess**: <code>[CreateThreatIntelSetResponse](src/AmazonGuardduty/Models/CreateThreatIntelSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateThreatIntelSetError](src/AmazonGuardduty/Errors/CreateThreatIntelSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateThreatIntelSetResponse, CreateThreatIntelSetError&gt;&gt; CreateThreatIntelSetAsResult(CreateThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2112,6 +2957,33 @@ catch (ApiException<DeleteDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DeleteDetectorAsResult(new DeleteDetectorRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2130,6 +3002,8 @@ catch (ApiException<DeleteDetectorError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteDetectorError](src/AmazonGuardduty/Errors/DeleteDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDetectorError&gt;&gt; DeleteDetectorAsResult(DeleteDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2182,6 +3056,34 @@ catch (ApiException<DeleteFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DeleteFilterAsResult(new DeleteFilterRequest
+{
+    DetectorId = "some example string",
+    FilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2200,6 +3102,8 @@ catch (ApiException<DeleteFilterError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteFilterError](src/AmazonGuardduty/Errors/DeleteFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteFilterError&gt;&gt; DeleteFilterAsResult(DeleteFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2252,6 +3156,34 @@ catch (ApiException<DeleteIpSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DeleteIpSetAsResult(new DeleteIpSetRequest
+{
+    DetectorId = "some example string",
+    IpSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2270,6 +3202,8 @@ catch (ApiException<DeleteIpSetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteIpSetError](src/AmazonGuardduty/Errors/DeleteIpSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteIpSetError&gt;&gt; DeleteIpSetAsResult(DeleteIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2318,6 +3252,33 @@ catch (ApiException<DeleteMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DeleteMembersAsResult(new DeleteMembersRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2336,6 +3297,8 @@ catch (ApiException<DeleteMembersError> ex)
 **OnSuccess**: <code>[DeleteMembersResponse](src/AmazonGuardduty/Models/DeleteMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteMembersError](src/AmazonGuardduty/Errors/DeleteMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteMembersResponse, DeleteMembersError&gt;&gt; DeleteMembersAsResult(DeleteMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2388,6 +3351,34 @@ catch (ApiException<DeletePublishingDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DeletePublishingDestinationAsResult(new DeletePublishingDestinationRequest
+{
+    DetectorId = "some example string",
+    DestinationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2406,6 +3397,8 @@ catch (ApiException<DeletePublishingDestinationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeletePublishingDestinationError](src/AmazonGuardduty/Errors/DeletePublishingDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeletePublishingDestinationError&gt;&gt; DeletePublishingDestinationAsResult(DeletePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2458,6 +3451,34 @@ catch (ApiException<DeleteThreatIntelSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DeleteThreatIntelSetAsResult(new DeleteThreatIntelSetRequest
+{
+    DetectorId = "some example string",
+    ThreatIntelSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2476,6 +3497,8 @@ catch (ApiException<DeleteThreatIntelSetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteThreatIntelSetError](src/AmazonGuardduty/Errors/DeleteThreatIntelSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteThreatIntelSetError&gt;&gt; DeleteThreatIntelSetAsResult(DeleteThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2527,6 +3550,33 @@ catch (ApiException<DescribeMalwareScansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DescribeMalwareScansAsResult(new DescribeMalwareScansRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeMalwareScansResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2545,6 +3595,8 @@ catch (ApiException<DescribeMalwareScansError> ex)
 **OnSuccess**: <code>[DescribeMalwareScansResponse](src/AmazonGuardduty/Models/DescribeMalwareScansResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DescribeMalwareScansError](src/AmazonGuardduty/Errors/DescribeMalwareScansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeMalwareScansResponse, DescribeMalwareScansError&gt;&gt; DescribeMalwareScansAsResult(DescribeMalwareScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2594,6 +3646,31 @@ catch (ApiException<DescribeOrganizationConfiguration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DescribeOrganizationConfiguration2AsResult(
+    new DescribeOrganizationConfiguration2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeOrganizationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2612,6 +3689,8 @@ catch (ApiException<DescribeOrganizationConfiguration2Error> ex)
 **OnSuccess**: <code>[DescribeOrganizationConfigurationResponse](src/AmazonGuardduty/Models/DescribeOrganizationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DescribeOrganizationConfiguration2Error](src/AmazonGuardduty/Errors/DescribeOrganizationConfiguration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeOrganizationConfigurationResponse, DescribeOrganizationConfiguration2Error&gt;&gt; DescribeOrganizationConfiguration2AsResult(DescribeOrganizationConfiguration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2664,6 +3743,34 @@ catch (ApiException<DescribePublishingDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DescribePublishingDestinationAsResult(new DescribePublishingDestinationRequest
+{
+    DetectorId = "some example string",
+    DestinationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePublishingDestinationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2682,6 +3789,8 @@ catch (ApiException<DescribePublishingDestinationError> ex)
 **OnSuccess**: <code>[DescribePublishingDestinationResponse](src/AmazonGuardduty/Models/DescribePublishingDestinationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DescribePublishingDestinationError](src/AmazonGuardduty/Errors/DescribePublishingDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePublishingDestinationResponse, DescribePublishingDestinationError&gt;&gt; DescribePublishingDestinationAsResult(DescribePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2731,6 +3840,31 @@ catch (ApiException<DisassociateFromAdministratorAccount2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DisassociateFromAdministratorAccount2AsResult(
+    new DisassociateFromAdministratorAccount2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2749,6 +3883,8 @@ catch (ApiException<DisassociateFromAdministratorAccount2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DisassociateFromAdministratorAccount2Error](src/AmazonGuardduty/Errors/DisassociateFromAdministratorAccount2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateFromAdministratorAccount2Error&gt;&gt; DisassociateFromAdministratorAccount2AsResult(DisassociateFromAdministratorAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2800,6 +3936,33 @@ catch (ApiException<DisassociateFromMasterAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DisassociateFromMasterAccountAsResult(new DisassociateFromMasterAccountRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2818,6 +3981,8 @@ catch (ApiException<DisassociateFromMasterAccountError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DisassociateFromMasterAccountError](src/AmazonGuardduty/Errors/DisassociateFromMasterAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateFromMasterAccountError&gt;&gt; DisassociateFromMasterAccountAsResult(DisassociateFromMasterAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2869,6 +4034,33 @@ catch (ApiException<DisassociateMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.DisassociateMembersAsResult(new DisassociateMembersRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2887,6 +4079,8 @@ catch (ApiException<DisassociateMembersError> ex)
 **OnSuccess**: <code>[DisassociateMembersResponse](src/AmazonGuardduty/Models/DisassociateMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DisassociateMembersError](src/AmazonGuardduty/Errors/DisassociateMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateMembersResponse, DisassociateMembersError&gt;&gt; DisassociateMembersAsResult(DisassociateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2938,6 +4132,33 @@ catch (ApiException<GetAdministratorAccount2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetAdministratorAccount2AsResult(new GetAdministratorAccount2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAdministratorAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2956,6 +4177,8 @@ catch (ApiException<GetAdministratorAccount2Error> ex)
 **OnSuccess**: <code>[GetAdministratorAccountResponse](src/AmazonGuardduty/Models/GetAdministratorAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetAdministratorAccount2Error](src/AmazonGuardduty/Errors/GetAdministratorAccount2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAdministratorAccountResponse, GetAdministratorAccount2Error&gt;&gt; GetAdministratorAccount2AsResult(GetAdministratorAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3007,6 +4230,33 @@ catch (ApiException<GetCoverageStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetCoverageStatisticsAsResult(new GetCoverageStatisticsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCoverageStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3025,6 +4275,8 @@ catch (ApiException<GetCoverageStatisticsError> ex)
 **OnSuccess**: <code>[GetCoverageStatisticsResponse](src/AmazonGuardduty/Models/GetCoverageStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetCoverageStatisticsError](src/AmazonGuardduty/Errors/GetCoverageStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCoverageStatisticsResponse, GetCoverageStatisticsError&gt;&gt; GetCoverageStatisticsAsResult(GetCoverageStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3073,6 +4325,30 @@ catch (ApiException<GetDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetDetectorAsResult(new GetDetectorRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDetectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3091,6 +4367,8 @@ catch (ApiException<GetDetectorError> ex)
 **OnSuccess**: <code>[GetDetectorResponse](src/AmazonGuardduty/Models/GetDetectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetDetectorError](src/AmazonGuardduty/Errors/GetDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDetectorResponse, GetDetectorError&gt;&gt; GetDetectorAsResult(GetDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3143,6 +4421,34 @@ catch (ApiException<GetFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetFilterAsResult(new GetFilterRequest
+{
+    DetectorId = "some example string",
+    FilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3161,6 +4467,8 @@ catch (ApiException<GetFilterError> ex)
 **OnSuccess**: <code>[GetFilterResponse](src/AmazonGuardduty/Models/GetFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetFilterError](src/AmazonGuardduty/Errors/GetFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFilterResponse, GetFilterError&gt;&gt; GetFilterAsResult(GetFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3209,6 +4517,30 @@ catch (ApiException<GetFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetFindingsAsResult(new GetFindingsRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3227,6 +4559,8 @@ catch (ApiException<GetFindingsError> ex)
 **OnSuccess**: <code>[GetFindingsResponse](src/AmazonGuardduty/Models/GetFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetFindingsError](src/AmazonGuardduty/Errors/GetFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingsResponse, GetFindingsError&gt;&gt; GetFindingsAsResult(GetFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3278,6 +4612,33 @@ catch (ApiException<GetFindingsStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetFindingsStatisticsAsResult(new GetFindingsStatisticsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingsStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3296,6 +4657,8 @@ catch (ApiException<GetFindingsStatisticsError> ex)
 **OnSuccess**: <code>[GetFindingsStatisticsResponse](src/AmazonGuardduty/Models/GetFindingsStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetFindingsStatisticsError](src/AmazonGuardduty/Errors/GetFindingsStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingsStatisticsResponse, GetFindingsStatisticsError&gt;&gt; GetFindingsStatisticsAsResult(GetFindingsStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3348,6 +4711,34 @@ catch (ApiException<GetIpSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetIpSetAsResult(new GetIpSetRequest
+{
+    DetectorId = "some example string",
+    IpSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIpSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3366,6 +4757,8 @@ catch (ApiException<GetIpSetError> ex)
 **OnSuccess**: <code>[GetIpSetResponse](src/AmazonGuardduty/Models/GetIpSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetIpSetError](src/AmazonGuardduty/Errors/GetIpSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIpSetResponse, GetIpSetError&gt;&gt; GetIpSetAsResult(GetIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3417,6 +4810,33 @@ catch (ApiException<GetMalwareScanSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetMalwareScanSettingsAsResult(new GetMalwareScanSettingsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMalwareScanSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3435,6 +4855,8 @@ catch (ApiException<GetMalwareScanSettingsError> ex)
 **OnSuccess**: <code>[GetMalwareScanSettingsResponse](src/AmazonGuardduty/Models/GetMalwareScanSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMalwareScanSettingsError](src/AmazonGuardduty/Errors/GetMalwareScanSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMalwareScanSettingsResponse, GetMalwareScanSettingsError&gt;&gt; GetMalwareScanSettingsAsResult(GetMalwareScanSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3486,6 +4908,33 @@ catch (ApiException<GetMasterAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetMasterAccountAsResult(new GetMasterAccountRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMasterAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3504,6 +4953,8 @@ catch (ApiException<GetMasterAccountError> ex)
 **OnSuccess**: <code>[GetMasterAccountResponse](src/AmazonGuardduty/Models/GetMasterAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMasterAccountError](src/AmazonGuardduty/Errors/GetMasterAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMasterAccountResponse, GetMasterAccountError&gt;&gt; GetMasterAccountAsResult(GetMasterAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3555,6 +5006,33 @@ catch (ApiException<GetMemberDetectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetMemberDetectorsAsResult(new GetMemberDetectorsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMemberDetectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3573,6 +5051,8 @@ catch (ApiException<GetMemberDetectorsError> ex)
 **OnSuccess**: <code>[GetMemberDetectorsResponse](src/AmazonGuardduty/Models/GetMemberDetectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMemberDetectorsError](src/AmazonGuardduty/Errors/GetMemberDetectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMemberDetectorsResponse, GetMemberDetectorsError&gt;&gt; GetMemberDetectorsAsResult(GetMemberDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3621,6 +5101,30 @@ catch (ApiException<GetMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetMembersAsResult(new GetMembersRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3639,6 +5143,8 @@ catch (ApiException<GetMembersError> ex)
 **OnSuccess**: <code>[GetMembersResponse](src/AmazonGuardduty/Models/GetMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMembersError](src/AmazonGuardduty/Errors/GetMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMembersResponse, GetMembersError&gt;&gt; GetMembersAsResult(GetMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3690,6 +5196,33 @@ catch (ApiException<GetRemainingFreeTrialDaysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetRemainingFreeTrialDaysAsResult(new GetRemainingFreeTrialDaysRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRemainingFreeTrialDaysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3708,6 +5241,8 @@ catch (ApiException<GetRemainingFreeTrialDaysError> ex)
 **OnSuccess**: <code>[GetRemainingFreeTrialDaysResponse](src/AmazonGuardduty/Models/GetRemainingFreeTrialDaysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetRemainingFreeTrialDaysError](src/AmazonGuardduty/Errors/GetRemainingFreeTrialDaysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRemainingFreeTrialDaysResponse, GetRemainingFreeTrialDaysError&gt;&gt; GetRemainingFreeTrialDaysAsResult(GetRemainingFreeTrialDaysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3760,6 +5295,34 @@ catch (ApiException<GetThreatIntelSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetThreatIntelSetAsResult(new GetThreatIntelSetRequest
+{
+    DetectorId = "some example string",
+    ThreatIntelSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetThreatIntelSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3778,6 +5341,8 @@ catch (ApiException<GetThreatIntelSetError> ex)
 **OnSuccess**: <code>[GetThreatIntelSetResponse](src/AmazonGuardduty/Models/GetThreatIntelSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetThreatIntelSetError](src/AmazonGuardduty/Errors/GetThreatIntelSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetThreatIntelSetResponse, GetThreatIntelSetError&gt;&gt; GetThreatIntelSetAsResult(GetThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3829,6 +5394,33 @@ catch (ApiException<GetUsageStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.GetUsageStatisticsAsResult(new GetUsageStatisticsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetUsageStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3847,6 +5439,8 @@ catch (ApiException<GetUsageStatisticsError> ex)
 **OnSuccess**: <code>[GetUsageStatisticsResponse](src/AmazonGuardduty/Models/GetUsageStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetUsageStatisticsError](src/AmazonGuardduty/Errors/GetUsageStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetUsageStatisticsResponse, GetUsageStatisticsError&gt;&gt; GetUsageStatisticsAsResult(GetUsageStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3895,6 +5489,33 @@ catch (ApiException<InviteMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.InviteMembersAsResult(new InviteMembersRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InviteMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3913,6 +5534,8 @@ catch (ApiException<InviteMembersError> ex)
 **OnSuccess**: <code>[InviteMembersResponse](src/AmazonGuardduty/Models/InviteMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[InviteMembersError](src/AmazonGuardduty/Errors/InviteMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InviteMembersResponse, InviteMembersError&gt;&gt; InviteMembersAsResult(InviteMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3961,6 +5584,30 @@ catch (ApiException<ListCoverageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListCoverageAsResult(new ListCoverageRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3979,6 +5626,8 @@ catch (ApiException<ListCoverageError> ex)
 **OnSuccess**: <code>[ListCoverageResponse](src/AmazonGuardduty/Models/ListCoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListCoverageError](src/AmazonGuardduty/Errors/ListCoverageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCoverageResponse, ListCoverageError&gt;&gt; ListCoverageAsResult(ListCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4027,6 +5676,30 @@ catch (ApiException<ListDetectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListDetectorsAsResult(new ListDetectorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDetectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4045,6 +5718,8 @@ catch (ApiException<ListDetectorsError> ex)
 **OnSuccess**: <code>[ListDetectorsResponse](src/AmazonGuardduty/Models/ListDetectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListDetectorsError](src/AmazonGuardduty/Errors/ListDetectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDetectorsResponse, ListDetectorsError&gt;&gt; ListDetectorsAsResult(ListDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4093,6 +5768,30 @@ catch (ApiException<ListFiltersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListFiltersAsResult(new ListFiltersRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFiltersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4111,6 +5810,8 @@ catch (ApiException<ListFiltersError> ex)
 **OnSuccess**: <code>[ListFiltersResponse](src/AmazonGuardduty/Models/ListFiltersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListFiltersError](src/AmazonGuardduty/Errors/ListFiltersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFiltersResponse, ListFiltersError&gt;&gt; ListFiltersAsResult(ListFiltersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4159,6 +5860,30 @@ catch (ApiException<ListFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListFindingsAsResult(new ListFindingsRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4177,6 +5902,8 @@ catch (ApiException<ListFindingsError> ex)
 **OnSuccess**: <code>[ListFindingsResponse](src/AmazonGuardduty/Models/ListFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListFindingsError](src/AmazonGuardduty/Errors/ListFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFindingsResponse, ListFindingsError&gt;&gt; ListFindingsAsResult(ListFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4225,6 +5952,30 @@ catch (ApiException<ListIpSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListIpSetsAsResult(new ListIpSetsRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIpSetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4243,6 +5994,8 @@ catch (ApiException<ListIpSetsError> ex)
 **OnSuccess**: <code>[ListIpSetsResponse](src/AmazonGuardduty/Models/ListIpSetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListIpSetsError](src/AmazonGuardduty/Errors/ListIpSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIpSetsResponse, ListIpSetsError&gt;&gt; ListIpSetsAsResult(ListIpSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4291,6 +6044,30 @@ catch (ApiException<ListMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListMembersAsResult(new ListMembersRequest { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4309,6 +6086,8 @@ catch (ApiException<ListMembersError> ex)
 **OnSuccess**: <code>[ListMembersResponse](src/AmazonGuardduty/Models/ListMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListMembersError](src/AmazonGuardduty/Errors/ListMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMembersResponse, ListMembersError&gt;&gt; ListMembersAsResult(ListMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4360,6 +6139,33 @@ catch (ApiException<ListPublishingDestinationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListPublishingDestinationsAsResult(new ListPublishingDestinationsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPublishingDestinationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4378,6 +6184,8 @@ catch (ApiException<ListPublishingDestinationsError> ex)
 **OnSuccess**: <code>[ListPublishingDestinationsResponse](src/AmazonGuardduty/Models/ListPublishingDestinationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListPublishingDestinationsError](src/AmazonGuardduty/Errors/ListPublishingDestinationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPublishingDestinationsResponse, ListPublishingDestinationsError&gt;&gt; ListPublishingDestinationsAsResult(ListPublishingDestinationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4429,6 +6237,33 @@ catch (ApiException<ListThreatIntelSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.ListThreatIntelSetsAsResult(new ListThreatIntelSetsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListThreatIntelSetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4447,6 +6282,8 @@ catch (ApiException<ListThreatIntelSetsError> ex)
 **OnSuccess**: <code>[ListThreatIntelSetsResponse](src/AmazonGuardduty/Models/ListThreatIntelSetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListThreatIntelSetsError](src/AmazonGuardduty/Errors/ListThreatIntelSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListThreatIntelSetsResponse, ListThreatIntelSetsError&gt;&gt; ListThreatIntelSetsAsResult(ListThreatIntelSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4498,6 +6335,33 @@ catch (ApiException<StartMonitoringMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.StartMonitoringMembersAsResult(new StartMonitoringMembersRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartMonitoringMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4516,6 +6380,8 @@ catch (ApiException<StartMonitoringMembersError> ex)
 **OnSuccess**: <code>[StartMonitoringMembersResponse](src/AmazonGuardduty/Models/StartMonitoringMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[StartMonitoringMembersError](src/AmazonGuardduty/Errors/StartMonitoringMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartMonitoringMembersResponse, StartMonitoringMembersError&gt;&gt; StartMonitoringMembersAsResult(StartMonitoringMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4567,6 +6433,33 @@ catch (ApiException<StopMonitoringMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.StopMonitoringMembersAsResult(new StopMonitoringMembersRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopMonitoringMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4585,6 +6478,8 @@ catch (ApiException<StopMonitoringMembersError> ex)
 **OnSuccess**: <code>[StopMonitoringMembersResponse](src/AmazonGuardduty/Models/StopMonitoringMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[StopMonitoringMembersError](src/AmazonGuardduty/Errors/StopMonitoringMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopMonitoringMembersResponse, StopMonitoringMembersError&gt;&gt; StopMonitoringMembersAsResult(StopMonitoringMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4636,6 +6531,33 @@ catch (ApiException<UnarchiveFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UnarchiveFindingsAsResult(new UnarchiveFindingsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4654,6 +6576,8 @@ catch (ApiException<UnarchiveFindingsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UnarchiveFindingsError](src/AmazonGuardduty/Errors/UnarchiveFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UnarchiveFindingsError&gt;&gt; UnarchiveFindingsAsResult(UnarchiveFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4705,6 +6629,33 @@ catch (ApiException<UpdateDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateDetectorAsResult(new UpdateDetectorRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4723,6 +6674,8 @@ catch (ApiException<UpdateDetectorError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateDetectorError](src/AmazonGuardduty/Errors/UpdateDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateDetectorError&gt;&gt; UpdateDetectorAsResult(UpdateDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4775,6 +6728,34 @@ catch (ApiException<UpdateFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateFilterAsResult(new UpdateFilterRequest
+{
+    DetectorId = "some example string",
+    FilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4793,6 +6774,8 @@ catch (ApiException<UpdateFilterError> ex)
 **OnSuccess**: <code>[UpdateFilterResponse](src/AmazonGuardduty/Models/UpdateFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateFilterError](src/AmazonGuardduty/Errors/UpdateFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFilterResponse, UpdateFilterError&gt;&gt; UpdateFilterAsResult(UpdateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4844,6 +6827,33 @@ catch (ApiException<UpdateFindingsFeedbackError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateFindingsFeedbackAsResult(new UpdateFindingsFeedbackRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4862,6 +6872,8 @@ catch (ApiException<UpdateFindingsFeedbackError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateFindingsFeedbackError](src/AmazonGuardduty/Errors/UpdateFindingsFeedbackError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateFindingsFeedbackError&gt;&gt; UpdateFindingsFeedbackAsResult(UpdateFindingsFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4914,6 +6926,34 @@ catch (ApiException<UpdateIpSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateIpSetAsResult(new UpdateIpSetRequest
+{
+    DetectorId = "some example string",
+    IpSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4932,6 +6972,8 @@ catch (ApiException<UpdateIpSetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateIpSetError](src/AmazonGuardduty/Errors/UpdateIpSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateIpSetError&gt;&gt; UpdateIpSetAsResult(UpdateIpSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4983,6 +7025,33 @@ catch (ApiException<UpdateMalwareScanSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateMalwareScanSettingsAsResult(new UpdateMalwareScanSettingsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5001,6 +7070,8 @@ catch (ApiException<UpdateMalwareScanSettingsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateMalwareScanSettingsError](src/AmazonGuardduty/Errors/UpdateMalwareScanSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateMalwareScanSettingsError&gt;&gt; UpdateMalwareScanSettingsAsResult(UpdateMalwareScanSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5052,6 +7123,33 @@ catch (ApiException<UpdateMemberDetectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateMemberDetectorsAsResult(new UpdateMemberDetectorsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateMemberDetectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5070,6 +7168,8 @@ catch (ApiException<UpdateMemberDetectorsError> ex)
 **OnSuccess**: <code>[UpdateMemberDetectorsResponse](src/AmazonGuardduty/Models/UpdateMemberDetectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateMemberDetectorsError](src/AmazonGuardduty/Errors/UpdateMemberDetectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateMemberDetectorsResponse, UpdateMemberDetectorsError&gt;&gt; UpdateMemberDetectorsAsResult(UpdateMemberDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5121,6 +7221,33 @@ catch (ApiException<UpdateOrganizationConfiguration2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateOrganizationConfiguration2AsResult(new UpdateOrganizationConfiguration2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5139,6 +7266,8 @@ catch (ApiException<UpdateOrganizationConfiguration2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateOrganizationConfiguration2Error](src/AmazonGuardduty/Errors/UpdateOrganizationConfiguration2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateOrganizationConfiguration2Error&gt;&gt; UpdateOrganizationConfiguration2AsResult(UpdateOrganizationConfiguration2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5191,6 +7320,34 @@ catch (ApiException<UpdatePublishingDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdatePublishingDestinationAsResult(new UpdatePublishingDestinationRequest
+{
+    DetectorId = "some example string",
+    DestinationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5209,6 +7366,8 @@ catch (ApiException<UpdatePublishingDestinationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdatePublishingDestinationError](src/AmazonGuardduty/Errors/UpdatePublishingDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdatePublishingDestinationError&gt;&gt; UpdatePublishingDestinationAsResult(UpdatePublishingDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5261,6 +7420,34 @@ catch (ApiException<UpdateThreatIntelSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Detector.UpdateThreatIntelSetAsResult(new UpdateThreatIntelSetRequest
+{
+    DetectorId = "some example string",
+    ThreatIntelSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5279,6 +7466,8 @@ catch (ApiException<UpdateThreatIntelSetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateThreatIntelSetError](src/AmazonGuardduty/Errors/UpdateThreatIntelSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateThreatIntelSetError&gt;&gt; UpdateThreatIntelSetAsResult(UpdateThreatIntelSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5331,6 +7520,30 @@ catch (ApiException<CreateFilter2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filter.CreateFilter2AsResult(new CreateFilter2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5349,6 +7562,8 @@ catch (ApiException<CreateFilter2Error> ex)
 **OnSuccess**: <code>[CreateFilterResponse](src/AmazonGuardduty/Models/CreateFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateFilter2Error](src/AmazonGuardduty/Errors/CreateFilter2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFilterResponse, CreateFilter2Error&gt;&gt; CreateFilter2AsResult(CreateFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5401,6 +7616,34 @@ catch (ApiException<DeleteFilter2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filter.DeleteFilter2AsResult(new DeleteFilter2Request
+{
+    DetectorId = "some example string",
+    FilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5419,6 +7662,8 @@ catch (ApiException<DeleteFilter2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteFilter2Error](src/AmazonGuardduty/Errors/DeleteFilter2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteFilter2Error&gt;&gt; DeleteFilter2AsResult(DeleteFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5471,6 +7716,34 @@ catch (ApiException<GetFilter2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filter.GetFilter2AsResult(new GetFilter2Request
+{
+    DetectorId = "some example string",
+    FilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5489,6 +7762,8 @@ catch (ApiException<GetFilter2Error> ex)
 **OnSuccess**: <code>[GetFilterResponse](src/AmazonGuardduty/Models/GetFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetFilter2Error](src/AmazonGuardduty/Errors/GetFilter2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFilterResponse, GetFilter2Error&gt;&gt; GetFilter2AsResult(GetFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5537,6 +7812,30 @@ catch (ApiException<ListFilters2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filter.ListFilters2AsResult(new ListFilters2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFiltersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5555,6 +7854,8 @@ catch (ApiException<ListFilters2Error> ex)
 **OnSuccess**: <code>[ListFiltersResponse](src/AmazonGuardduty/Models/ListFiltersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListFilters2Error](src/AmazonGuardduty/Errors/ListFilters2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFiltersResponse, ListFilters2Error&gt;&gt; ListFilters2AsResult(ListFilters2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5607,6 +7908,34 @@ catch (ApiException<UpdateFilter2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filter.UpdateFilter2AsResult(new UpdateFilter2Request
+{
+    DetectorId = "some example string",
+    FilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5625,6 +7954,8 @@ catch (ApiException<UpdateFilter2Error> ex)
 **OnSuccess**: <code>[UpdateFilterResponse](src/AmazonGuardduty/Models/UpdateFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateFilter2Error](src/AmazonGuardduty/Errors/UpdateFilter2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFilterResponse, UpdateFilter2Error&gt;&gt; UpdateFilter2AsResult(UpdateFilter2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5680,6 +8011,33 @@ catch (ApiException<ArchiveFindings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.ArchiveFindings2AsResult(new ArchiveFindings2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5698,6 +8056,8 @@ catch (ApiException<ArchiveFindings2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ArchiveFindings2Error](src/AmazonGuardduty/Errors/ArchiveFindings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ArchiveFindings2Error&gt;&gt; ArchiveFindings2AsResult(ArchiveFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5749,6 +8109,33 @@ catch (ApiException<CreateSampleFindings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.CreateSampleFindings2AsResult(new CreateSampleFindings2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5767,6 +8154,8 @@ catch (ApiException<CreateSampleFindings2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateSampleFindings2Error](src/AmazonGuardduty/Errors/CreateSampleFindings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateSampleFindings2Error&gt;&gt; CreateSampleFindings2AsResult(CreateSampleFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5815,6 +8204,30 @@ catch (ApiException<GetFindings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.GetFindings2AsResult(new GetFindings2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5833,6 +8246,8 @@ catch (ApiException<GetFindings2Error> ex)
 **OnSuccess**: <code>[GetFindingsResponse](src/AmazonGuardduty/Models/GetFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetFindings2Error](src/AmazonGuardduty/Errors/GetFindings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingsResponse, GetFindings2Error&gt;&gt; GetFindings2AsResult(GetFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5884,6 +8299,33 @@ catch (ApiException<GetFindingsStatistics2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.GetFindingsStatistics2AsResult(new GetFindingsStatistics2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingsStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5902,6 +8344,8 @@ catch (ApiException<GetFindingsStatistics2Error> ex)
 **OnSuccess**: <code>[GetFindingsStatisticsResponse](src/AmazonGuardduty/Models/GetFindingsStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetFindingsStatistics2Error](src/AmazonGuardduty/Errors/GetFindingsStatistics2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingsStatisticsResponse, GetFindingsStatistics2Error&gt;&gt; GetFindingsStatistics2AsResult(GetFindingsStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5950,6 +8394,33 @@ catch (ApiException<ListFindings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.ListFindings2AsResult(new ListFindings2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5968,6 +8439,8 @@ catch (ApiException<ListFindings2Error> ex)
 **OnSuccess**: <code>[ListFindingsResponse](src/AmazonGuardduty/Models/ListFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListFindings2Error](src/AmazonGuardduty/Errors/ListFindings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFindingsResponse, ListFindings2Error&gt;&gt; ListFindings2AsResult(ListFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6019,6 +8492,33 @@ catch (ApiException<UnarchiveFindings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.UnarchiveFindings2AsResult(new UnarchiveFindings2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6037,6 +8537,8 @@ catch (ApiException<UnarchiveFindings2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UnarchiveFindings2Error](src/AmazonGuardduty/Errors/UnarchiveFindings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UnarchiveFindings2Error&gt;&gt; UnarchiveFindings2AsResult(UnarchiveFindings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6088,6 +8590,33 @@ catch (ApiException<UpdateFindingsFeedback2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.UpdateFindingsFeedback2AsResult(new UpdateFindingsFeedback2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6106,6 +8635,8 @@ catch (ApiException<UpdateFindingsFeedback2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateFindingsFeedback2Error](src/AmazonGuardduty/Errors/UpdateFindingsFeedback2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateFindingsFeedback2Error&gt;&gt; UpdateFindingsFeedback2AsResult(UpdateFindingsFeedback2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6161,6 +8692,33 @@ catch (ApiException<CreateInvestigationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InvestigationApi.CreateInvestigationAsResult(new CreateInvestigationRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateInvestigationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6179,6 +8737,8 @@ catch (ApiException<CreateInvestigationError> ex)
 **OnSuccess**: <code>[CreateInvestigationResponse](src/AmazonGuardduty/Models/CreateInvestigationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateInvestigationError](src/AmazonGuardduty/Errors/CreateInvestigationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateInvestigationResponse, CreateInvestigationError&gt;&gt; CreateInvestigationAsResult(CreateInvestigationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6231,6 +8791,34 @@ catch (ApiException<GetInvestigationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InvestigationApi.GetInvestigationAsResult(new GetInvestigationRequest
+{
+    DetectorId = "some example string",
+    InvestigationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInvestigationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6249,6 +8837,8 @@ catch (ApiException<GetInvestigationError> ex)
 **OnSuccess**: <code>[GetInvestigationResponse](src/AmazonGuardduty/Models/GetInvestigationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetInvestigationError](src/AmazonGuardduty/Errors/GetInvestigationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInvestigationResponse, GetInvestigationError&gt;&gt; GetInvestigationAsResult(GetInvestigationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6300,6 +8890,33 @@ catch (ApiException<ListInvestigationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InvestigationApi.ListInvestigationsAsResult(new ListInvestigationsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInvestigationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6318,6 +8935,8 @@ catch (ApiException<ListInvestigationsError> ex)
 **OnSuccess**: <code>[ListInvestigationsResponse](src/AmazonGuardduty/Models/ListInvestigationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListInvestigationsError](src/AmazonGuardduty/Errors/ListInvestigationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInvestigationsResponse, ListInvestigationsError&gt;&gt; ListInvestigationsAsResult(ListInvestigationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6370,6 +8989,30 @@ catch (ApiException<DeclineInvitationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InvitationApi.DeclineInvitationsAsResult(new DeclineInvitationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeclineInvitationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6388,6 +9031,8 @@ catch (ApiException<DeclineInvitationsError> ex)
 **OnSuccess**: <code>[DeclineInvitationsResponse](src/AmazonGuardduty/Models/DeclineInvitationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeclineInvitationsError](src/AmazonGuardduty/Errors/DeclineInvitationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeclineInvitationsResponse, DeclineInvitationsError&gt;&gt; DeclineInvitationsAsResult(DeclineInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6436,6 +9081,30 @@ catch (ApiException<DeleteInvitationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InvitationApi.DeleteInvitationsAsResult(new DeleteInvitationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteInvitationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6454,6 +9123,8 @@ catch (ApiException<DeleteInvitationsError> ex)
 **OnSuccess**: <code>[DeleteInvitationsResponse](src/AmazonGuardduty/Models/DeleteInvitationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteInvitationsError](src/AmazonGuardduty/Errors/DeleteInvitationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteInvitationsResponse, DeleteInvitationsError&gt;&gt; DeleteInvitationsAsResult(DeleteInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6502,6 +9173,30 @@ catch (ApiException<GetInvitationsCountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InvitationApi.GetInvitationsCountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInvitationsCountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -6510,6 +9205,8 @@ catch (ApiException<GetInvitationsCountError> ex)
 **OnSuccess**: <code>[GetInvitationsCountResponse](src/AmazonGuardduty/Models/GetInvitationsCountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetInvitationsCountError](src/AmazonGuardduty/Errors/GetInvitationsCountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInvitationsCountResponse, GetInvitationsCountError&gt;&gt; GetInvitationsCountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6558,6 +9255,30 @@ catch (ApiException<ListInvitationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InvitationApi.ListInvitationsAsResult(new ListInvitationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInvitationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6576,6 +9297,8 @@ catch (ApiException<ListInvitationsError> ex)
 **OnSuccess**: <code>[ListInvitationsResponse](src/AmazonGuardduty/Models/ListInvitationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListInvitationsError](src/AmazonGuardduty/Errors/ListInvitationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInvitationsResponse, ListInvitationsError&gt;&gt; ListInvitationsAsResult(ListInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6628,6 +9351,30 @@ catch (ApiException<CreateIpSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ipset.CreateIpSet2AsResult(new CreateIpSet2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIpSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6646,6 +9393,8 @@ catch (ApiException<CreateIpSet2Error> ex)
 **OnSuccess**: <code>[CreateIpSetResponse](src/AmazonGuardduty/Models/CreateIpSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateIpSet2Error](src/AmazonGuardduty/Errors/CreateIpSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIpSetResponse, CreateIpSet2Error&gt;&gt; CreateIpSet2AsResult(CreateIpSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6698,6 +9447,34 @@ catch (ApiException<DeleteIpSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ipset.DeleteIpSet2AsResult(new DeleteIpSet2Request
+{
+    DetectorId = "some example string",
+    IpSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6716,6 +9493,8 @@ catch (ApiException<DeleteIpSet2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteIpSet2Error](src/AmazonGuardduty/Errors/DeleteIpSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteIpSet2Error&gt;&gt; DeleteIpSet2AsResult(DeleteIpSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6768,6 +9547,34 @@ catch (ApiException<GetIpSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ipset.GetIpSet2AsResult(new GetIpSet2Request
+{
+    DetectorId = "some example string",
+    IpSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIpSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6786,6 +9593,8 @@ catch (ApiException<GetIpSet2Error> ex)
 **OnSuccess**: <code>[GetIpSetResponse](src/AmazonGuardduty/Models/GetIpSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetIpSet2Error](src/AmazonGuardduty/Errors/GetIpSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIpSetResponse, GetIpSet2Error&gt;&gt; GetIpSet2AsResult(GetIpSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6834,6 +9643,30 @@ catch (ApiException<ListIpSets2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ipset.ListIpSets2AsResult(new ListIpSets2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIpSetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6852,6 +9685,8 @@ catch (ApiException<ListIpSets2Error> ex)
 **OnSuccess**: <code>[ListIpSetsResponse](src/AmazonGuardduty/Models/ListIpSetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListIpSets2Error](src/AmazonGuardduty/Errors/ListIpSets2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIpSetsResponse, ListIpSets2Error&gt;&gt; ListIpSets2AsResult(ListIpSets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6904,6 +9739,34 @@ catch (ApiException<UpdateIpSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ipset.UpdateIpSet2AsResult(new UpdateIpSet2Request
+{
+    DetectorId = "some example string",
+    IpSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6922,6 +9785,8 @@ catch (ApiException<UpdateIpSet2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateIpSet2Error](src/AmazonGuardduty/Errors/UpdateIpSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateIpSet2Error&gt;&gt; UpdateIpSet2AsResult(UpdateIpSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6975,6 +9840,31 @@ catch (ApiException<CreateMalwareProtectionPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareProtectionPlan.CreateMalwareProtectionPlanAsResult(
+    new CreateMalwareProtectionPlanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMalwareProtectionPlanResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6993,6 +9883,8 @@ catch (ApiException<CreateMalwareProtectionPlanError> ex)
 **OnSuccess**: <code>[CreateMalwareProtectionPlanResponse](src/AmazonGuardduty/Models/CreateMalwareProtectionPlanResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateMalwareProtectionPlanError](src/AmazonGuardduty/Errors/CreateMalwareProtectionPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMalwareProtectionPlanResponse, CreateMalwareProtectionPlanError&gt;&gt; CreateMalwareProtectionPlanAsResult(CreateMalwareProtectionPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7044,6 +9936,31 @@ catch (ApiException<DeleteMalwareProtectionPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareProtectionPlan.DeleteMalwareProtectionPlanAsResult(
+    new DeleteMalwareProtectionPlanRequest { MalwareProtectionPlanId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7062,6 +9979,8 @@ catch (ApiException<DeleteMalwareProtectionPlanError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteMalwareProtectionPlanError](src/AmazonGuardduty/Errors/DeleteMalwareProtectionPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteMalwareProtectionPlanError&gt;&gt; DeleteMalwareProtectionPlanAsResult(DeleteMalwareProtectionPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7113,6 +10032,33 @@ catch (ApiException<GetMalwareProtectionPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareProtectionPlan.GetMalwareProtectionPlanAsResult(new GetMalwareProtectionPlanRequest
+{
+    MalwareProtectionPlanId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMalwareProtectionPlanResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7131,6 +10077,8 @@ catch (ApiException<GetMalwareProtectionPlanError> ex)
 **OnSuccess**: <code>[GetMalwareProtectionPlanResponse](src/AmazonGuardduty/Models/GetMalwareProtectionPlanResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMalwareProtectionPlanError](src/AmazonGuardduty/Errors/GetMalwareProtectionPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMalwareProtectionPlanResponse, GetMalwareProtectionPlanError&gt;&gt; GetMalwareProtectionPlanAsResult(GetMalwareProtectionPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7180,6 +10128,31 @@ catch (ApiException<ListMalwareProtectionPlansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareProtectionPlan.ListMalwareProtectionPlansAsResult(
+    new ListMalwareProtectionPlansRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMalwareProtectionPlansResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7198,6 +10171,8 @@ catch (ApiException<ListMalwareProtectionPlansError> ex)
 **OnSuccess**: <code>[ListMalwareProtectionPlansResponse](src/AmazonGuardduty/Models/ListMalwareProtectionPlansResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListMalwareProtectionPlansError](src/AmazonGuardduty/Errors/ListMalwareProtectionPlansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMalwareProtectionPlansResponse, ListMalwareProtectionPlansError&gt;&gt; ListMalwareProtectionPlansAsResult(ListMalwareProtectionPlansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7249,6 +10224,31 @@ catch (ApiException<UpdateMalwareProtectionPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareProtectionPlan.UpdateMalwareProtectionPlanAsResult(
+    new UpdateMalwareProtectionPlanRequest { MalwareProtectionPlanId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7267,6 +10267,8 @@ catch (ApiException<UpdateMalwareProtectionPlanError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateMalwareProtectionPlanError](src/AmazonGuardduty/Errors/UpdateMalwareProtectionPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateMalwareProtectionPlanError&gt;&gt; UpdateMalwareProtectionPlanAsResult(UpdateMalwareProtectionPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7322,6 +10324,33 @@ catch (ApiException<DescribeMalwareScans2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareScanApi.DescribeMalwareScans2AsResult(new DescribeMalwareScans2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeMalwareScansResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7340,6 +10369,8 @@ catch (ApiException<DescribeMalwareScans2Error> ex)
 **OnSuccess**: <code>[DescribeMalwareScansResponse](src/AmazonGuardduty/Models/DescribeMalwareScansResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DescribeMalwareScans2Error](src/AmazonGuardduty/Errors/DescribeMalwareScans2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeMalwareScansResponse, DescribeMalwareScans2Error&gt;&gt; DescribeMalwareScans2AsResult(DescribeMalwareScans2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7391,6 +10422,33 @@ catch (ApiException<GetMalwareScanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareScanApi.GetMalwareScanAsResult(new GetMalwareScanRequest
+{
+    ScanId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMalwareScanResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7409,6 +10467,8 @@ catch (ApiException<GetMalwareScanError> ex)
 **OnSuccess**: <code>[GetMalwareScanResponse](src/AmazonGuardduty/Models/GetMalwareScanResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMalwareScanError](src/AmazonGuardduty/Errors/GetMalwareScanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMalwareScanResponse, GetMalwareScanError&gt;&gt; GetMalwareScanAsResult(GetMalwareScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7457,6 +10517,30 @@ catch (ApiException<ListMalwareScansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareScanApi.ListMalwareScansAsResult(new ListMalwareScansRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMalwareScansResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7475,6 +10559,8 @@ catch (ApiException<ListMalwareScansError> ex)
 **OnSuccess**: <code>[ListMalwareScansResponse](src/AmazonGuardduty/Models/ListMalwareScansResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListMalwareScansError](src/AmazonGuardduty/Errors/ListMalwareScansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMalwareScansResponse, ListMalwareScansError&gt;&gt; ListMalwareScansAsResult(ListMalwareScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7523,6 +10609,30 @@ catch (ApiException<StartMalwareScanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MalwareScanApi.StartMalwareScanAsResult(new StartMalwareScanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartMalwareScanResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7541,6 +10651,8 @@ catch (ApiException<StartMalwareScanError> ex)
 **OnSuccess**: <code>[StartMalwareScanResponse](src/AmazonGuardduty/Models/StartMalwareScanResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[StartMalwareScanError](src/AmazonGuardduty/Errors/StartMalwareScanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartMalwareScanResponse, StartMalwareScanError&gt;&gt; StartMalwareScanAsResult(StartMalwareScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7596,6 +10708,33 @@ catch (ApiException<AcceptInvitation2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MasterApi.AcceptInvitation2AsResult(new AcceptInvitation2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7614,6 +10753,8 @@ catch (ApiException<AcceptInvitation2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[AcceptInvitation2Error](src/AmazonGuardduty/Errors/AcceptInvitation2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AcceptInvitation2Error&gt;&gt; AcceptInvitation2AsResult(AcceptInvitation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7665,6 +10806,33 @@ catch (ApiException<DisassociateFromMasterAccount2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MasterApi.DisassociateFromMasterAccount2AsResult(new DisassociateFromMasterAccount2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7683,6 +10851,8 @@ catch (ApiException<DisassociateFromMasterAccount2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DisassociateFromMasterAccount2Error](src/AmazonGuardduty/Errors/DisassociateFromMasterAccount2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateFromMasterAccount2Error&gt;&gt; DisassociateFromMasterAccount2AsResult(DisassociateFromMasterAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7734,6 +10904,33 @@ catch (ApiException<GetMasterAccount2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MasterApi.GetMasterAccount2AsResult(new GetMasterAccount2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMasterAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7752,6 +10949,8 @@ catch (ApiException<GetMasterAccount2Error> ex)
 **OnSuccess**: <code>[GetMasterAccountResponse](src/AmazonGuardduty/Models/GetMasterAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMasterAccount2Error](src/AmazonGuardduty/Errors/GetMasterAccount2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMasterAccountResponse, GetMasterAccount2Error&gt;&gt; GetMasterAccount2AsResult(GetMasterAccount2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7807,6 +11006,33 @@ catch (ApiException<CreateMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.CreateMembers2AsResult(new CreateMembers2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7825,6 +11051,8 @@ catch (ApiException<CreateMembers2Error> ex)
 **OnSuccess**: <code>[CreateMembersResponse](src/AmazonGuardduty/Models/CreateMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateMembers2Error](src/AmazonGuardduty/Errors/CreateMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMembersResponse, CreateMembers2Error&gt;&gt; CreateMembers2AsResult(CreateMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7876,6 +11104,33 @@ catch (ApiException<DeleteMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.DeleteMembers2AsResult(new DeleteMembers2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7894,6 +11149,8 @@ catch (ApiException<DeleteMembers2Error> ex)
 **OnSuccess**: <code>[DeleteMembersResponse](src/AmazonGuardduty/Models/DeleteMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteMembers2Error](src/AmazonGuardduty/Errors/DeleteMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteMembersResponse, DeleteMembers2Error&gt;&gt; DeleteMembers2AsResult(DeleteMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7945,6 +11202,33 @@ catch (ApiException<DisassociateMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.DisassociateMembers2AsResult(new DisassociateMembers2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7963,6 +11247,8 @@ catch (ApiException<DisassociateMembers2Error> ex)
 **OnSuccess**: <code>[DisassociateMembersResponse](src/AmazonGuardduty/Models/DisassociateMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DisassociateMembers2Error](src/AmazonGuardduty/Errors/DisassociateMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateMembersResponse, DisassociateMembers2Error&gt;&gt; DisassociateMembers2AsResult(DisassociateMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8014,6 +11300,33 @@ catch (ApiException<GetMemberDetectors2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.GetMemberDetectors2AsResult(new GetMemberDetectors2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMemberDetectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8032,6 +11345,8 @@ catch (ApiException<GetMemberDetectors2Error> ex)
 **OnSuccess**: <code>[GetMemberDetectorsResponse](src/AmazonGuardduty/Models/GetMemberDetectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMemberDetectors2Error](src/AmazonGuardduty/Errors/GetMemberDetectors2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMemberDetectorsResponse, GetMemberDetectors2Error&gt;&gt; GetMemberDetectors2AsResult(GetMemberDetectors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8080,6 +11395,30 @@ catch (ApiException<GetMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.GetMembers2AsResult(new GetMembers2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8098,6 +11437,8 @@ catch (ApiException<GetMembers2Error> ex)
 **OnSuccess**: <code>[GetMembersResponse](src/AmazonGuardduty/Models/GetMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMembers2Error](src/AmazonGuardduty/Errors/GetMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMembersResponse, GetMembers2Error&gt;&gt; GetMembers2AsResult(GetMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8149,6 +11490,33 @@ catch (ApiException<InviteMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.InviteMembers2AsResult(new InviteMembers2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InviteMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8167,6 +11535,8 @@ catch (ApiException<InviteMembers2Error> ex)
 **OnSuccess**: <code>[InviteMembersResponse](src/AmazonGuardduty/Models/InviteMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[InviteMembers2Error](src/AmazonGuardduty/Errors/InviteMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InviteMembersResponse, InviteMembers2Error&gt;&gt; InviteMembers2AsResult(InviteMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8215,6 +11585,33 @@ catch (ApiException<ListMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.ListMembers2AsResult(new ListMembers2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8233,6 +11630,8 @@ catch (ApiException<ListMembers2Error> ex)
 **OnSuccess**: <code>[ListMembersResponse](src/AmazonGuardduty/Models/ListMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListMembers2Error](src/AmazonGuardduty/Errors/ListMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMembersResponse, ListMembers2Error&gt;&gt; ListMembers2AsResult(ListMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8284,6 +11683,33 @@ catch (ApiException<StartMonitoringMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.StartMonitoringMembers2AsResult(new StartMonitoringMembers2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartMonitoringMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8302,6 +11728,8 @@ catch (ApiException<StartMonitoringMembers2Error> ex)
 **OnSuccess**: <code>[StartMonitoringMembersResponse](src/AmazonGuardduty/Models/StartMonitoringMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[StartMonitoringMembers2Error](src/AmazonGuardduty/Errors/StartMonitoringMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartMonitoringMembersResponse, StartMonitoringMembers2Error&gt;&gt; StartMonitoringMembers2AsResult(StartMonitoringMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8353,6 +11781,33 @@ catch (ApiException<StopMonitoringMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.StopMonitoringMembers2AsResult(new StopMonitoringMembers2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopMonitoringMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8371,6 +11826,8 @@ catch (ApiException<StopMonitoringMembers2Error> ex)
 **OnSuccess**: <code>[StopMonitoringMembersResponse](src/AmazonGuardduty/Models/StopMonitoringMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[StopMonitoringMembers2Error](src/AmazonGuardduty/Errors/StopMonitoringMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopMonitoringMembersResponse, StopMonitoringMembers2Error&gt;&gt; StopMonitoringMembers2AsResult(StopMonitoringMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8422,6 +11879,33 @@ catch (ApiException<UpdateMemberDetectors2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberApi.UpdateMemberDetectors2AsResult(new UpdateMemberDetectors2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateMemberDetectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8440,6 +11924,8 @@ catch (ApiException<UpdateMemberDetectors2Error> ex)
 **OnSuccess**: <code>[UpdateMemberDetectorsResponse](src/AmazonGuardduty/Models/UpdateMemberDetectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateMemberDetectors2Error](src/AmazonGuardduty/Errors/UpdateMemberDetectors2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateMemberDetectorsResponse, UpdateMemberDetectors2Error&gt;&gt; UpdateMemberDetectors2AsResult(UpdateMemberDetectors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8495,6 +11981,33 @@ catch (ApiException<GetCoverageStatistics2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCoverageStatistics2AsResult(new GetCoverageStatistics2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCoverageStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8513,6 +12026,8 @@ catch (ApiException<GetCoverageStatistics2Error> ex)
 **OnSuccess**: <code>[GetCoverageStatisticsResponse](src/AmazonGuardduty/Models/GetCoverageStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetCoverageStatistics2Error](src/AmazonGuardduty/Errors/GetCoverageStatistics2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCoverageStatisticsResponse, GetCoverageStatistics2Error&gt;&gt; GetCoverageStatistics2AsResult(GetCoverageStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8564,6 +12079,33 @@ catch (ApiException<GetMalwareScanSettings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetMalwareScanSettings2AsResult(new GetMalwareScanSettings2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMalwareScanSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8582,6 +12124,8 @@ catch (ApiException<GetMalwareScanSettings2Error> ex)
 **OnSuccess**: <code>[GetMalwareScanSettingsResponse](src/AmazonGuardduty/Models/GetMalwareScanSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetMalwareScanSettings2Error](src/AmazonGuardduty/Errors/GetMalwareScanSettings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMalwareScanSettingsResponse, GetMalwareScanSettings2Error&gt;&gt; GetMalwareScanSettings2AsResult(GetMalwareScanSettings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8630,6 +12174,30 @@ catch (ApiException<GetOrganizationStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetOrganizationStatisticsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetOrganizationStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -8638,6 +12206,8 @@ catch (ApiException<GetOrganizationStatisticsError> ex)
 **OnSuccess**: <code>[GetOrganizationStatisticsResponse](src/AmazonGuardduty/Models/GetOrganizationStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetOrganizationStatisticsError](src/AmazonGuardduty/Errors/GetOrganizationStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetOrganizationStatisticsResponse, GetOrganizationStatisticsError&gt;&gt; GetOrganizationStatisticsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8689,6 +12259,33 @@ catch (ApiException<GetRemainingFreeTrialDays2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetRemainingFreeTrialDays2AsResult(new GetRemainingFreeTrialDays2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRemainingFreeTrialDaysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8707,6 +12304,8 @@ catch (ApiException<GetRemainingFreeTrialDays2Error> ex)
 **OnSuccess**: <code>[GetRemainingFreeTrialDaysResponse](src/AmazonGuardduty/Models/GetRemainingFreeTrialDaysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetRemainingFreeTrialDays2Error](src/AmazonGuardduty/Errors/GetRemainingFreeTrialDays2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRemainingFreeTrialDaysResponse, GetRemainingFreeTrialDays2Error&gt;&gt; GetRemainingFreeTrialDays2AsResult(GetRemainingFreeTrialDays2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8758,6 +12357,33 @@ catch (ApiException<GetUsageStatistics2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetUsageStatistics2AsResult(new GetUsageStatistics2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetUsageStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8776,6 +12402,8 @@ catch (ApiException<GetUsageStatistics2Error> ex)
 **OnSuccess**: <code>[GetUsageStatisticsResponse](src/AmazonGuardduty/Models/GetUsageStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetUsageStatistics2Error](src/AmazonGuardduty/Errors/GetUsageStatistics2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetUsageStatisticsResponse, GetUsageStatistics2Error&gt;&gt; GetUsageStatistics2AsResult(GetUsageStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8827,6 +12455,33 @@ catch (ApiException<ListCoverage2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCoverage2AsResult(new ListCoverage2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8845,6 +12500,8 @@ catch (ApiException<ListCoverage2Error> ex)
 **OnSuccess**: <code>[ListCoverageResponse](src/AmazonGuardduty/Models/ListCoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListCoverage2Error](src/AmazonGuardduty/Errors/ListCoverage2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCoverageResponse, ListCoverage2Error&gt;&gt; ListCoverage2AsResult(ListCoverage2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8893,6 +12550,30 @@ catch (ApiException<SendObjectMalwareScanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendObjectMalwareScanAsResult(new SendObjectMalwareScanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8911,6 +12592,8 @@ catch (ApiException<SendObjectMalwareScanError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[SendObjectMalwareScanError](src/AmazonGuardduty/Errors/SendObjectMalwareScanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, SendObjectMalwareScanError&gt;&gt; SendObjectMalwareScanAsResult(SendObjectMalwareScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8962,6 +12645,33 @@ catch (ApiException<UpdateMalwareScanSettings2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateMalwareScanSettings2AsResult(new UpdateMalwareScanSettings2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8980,6 +12690,8 @@ catch (ApiException<UpdateMalwareScanSettings2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateMalwareScanSettings2Error](src/AmazonGuardduty/Errors/UpdateMalwareScanSettings2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateMalwareScanSettings2Error&gt;&gt; UpdateMalwareScanSettings2AsResult(UpdateMalwareScanSettings2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9033,6 +12745,31 @@ catch (ApiException<CreatePublishingDestination2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Publishingdestination.CreatePublishingDestination2AsResult(
+    new CreatePublishingDestination2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePublishingDestinationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9051,6 +12788,8 @@ catch (ApiException<CreatePublishingDestination2Error> ex)
 **OnSuccess**: <code>[CreatePublishingDestinationResponse](src/AmazonGuardduty/Models/CreatePublishingDestinationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreatePublishingDestination2Error](src/AmazonGuardduty/Errors/CreatePublishingDestination2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePublishingDestinationResponse, CreatePublishingDestination2Error&gt;&gt; CreatePublishingDestination2AsResult(CreatePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9104,6 +12843,35 @@ catch (ApiException<DeletePublishingDestination2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Publishingdestination.DeletePublishingDestination2AsResult(
+    new DeletePublishingDestination2Request
+    {
+        DetectorId = "some example string",
+        DestinationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9122,6 +12890,8 @@ catch (ApiException<DeletePublishingDestination2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeletePublishingDestination2Error](src/AmazonGuardduty/Errors/DeletePublishingDestination2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeletePublishingDestination2Error&gt;&gt; DeletePublishingDestination2AsResult(DeletePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9175,6 +12945,35 @@ catch (ApiException<DescribePublishingDestination2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Publishingdestination.DescribePublishingDestination2AsResult(
+    new DescribePublishingDestination2Request
+    {
+        DetectorId = "some example string",
+        DestinationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePublishingDestinationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9193,6 +12992,8 @@ catch (ApiException<DescribePublishingDestination2Error> ex)
 **OnSuccess**: <code>[DescribePublishingDestinationResponse](src/AmazonGuardduty/Models/DescribePublishingDestinationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DescribePublishingDestination2Error](src/AmazonGuardduty/Errors/DescribePublishingDestination2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePublishingDestinationResponse, DescribePublishingDestination2Error&gt;&gt; DescribePublishingDestination2AsResult(DescribePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9244,6 +13045,31 @@ catch (ApiException<ListPublishingDestinations2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Publishingdestination.ListPublishingDestinations2AsResult(
+    new ListPublishingDestinations2Request { DetectorId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPublishingDestinationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9262,6 +13088,8 @@ catch (ApiException<ListPublishingDestinations2Error> ex)
 **OnSuccess**: <code>[ListPublishingDestinationsResponse](src/AmazonGuardduty/Models/ListPublishingDestinationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListPublishingDestinations2Error](src/AmazonGuardduty/Errors/ListPublishingDestinations2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPublishingDestinationsResponse, ListPublishingDestinations2Error&gt;&gt; ListPublishingDestinations2AsResult(ListPublishingDestinations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9315,6 +13143,35 @@ catch (ApiException<UpdatePublishingDestination2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Publishingdestination.UpdatePublishingDestination2AsResult(
+    new UpdatePublishingDestination2Request
+    {
+        DetectorId = "some example string",
+        DestinationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9333,6 +13190,8 @@ catch (ApiException<UpdatePublishingDestination2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdatePublishingDestination2Error](src/AmazonGuardduty/Errors/UpdatePublishingDestination2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdatePublishingDestination2Error&gt;&gt; UpdatePublishingDestination2AsResult(UpdatePublishingDestination2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9388,6 +13247,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9406,6 +13292,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonGuardduty/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonGuardduty/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9454,6 +13342,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9472,6 +13384,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonGuardduty/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9524,6 +13438,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9542,6 +13484,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonGuardduty/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9597,6 +13541,33 @@ catch (ApiException<CreateThreatEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatentityset.CreateThreatEntitySetAsResult(new CreateThreatEntitySetRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateThreatEntitySetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9615,6 +13586,8 @@ catch (ApiException<CreateThreatEntitySetError> ex)
 **OnSuccess**: <code>[CreateThreatEntitySetResponse](src/AmazonGuardduty/Models/CreateThreatEntitySetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateThreatEntitySetError](src/AmazonGuardduty/Errors/CreateThreatEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateThreatEntitySetResponse, CreateThreatEntitySetError&gt;&gt; CreateThreatEntitySetAsResult(CreateThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9667,6 +13640,34 @@ catch (ApiException<DeleteThreatEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatentityset.DeleteThreatEntitySetAsResult(new DeleteThreatEntitySetRequest
+{
+    DetectorId = "some example string",
+    ThreatEntitySetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9685,6 +13686,8 @@ catch (ApiException<DeleteThreatEntitySetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteThreatEntitySetError](src/AmazonGuardduty/Errors/DeleteThreatEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteThreatEntitySetError&gt;&gt; DeleteThreatEntitySetAsResult(DeleteThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9737,6 +13740,34 @@ catch (ApiException<GetThreatEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatentityset.GetThreatEntitySetAsResult(new GetThreatEntitySetRequest
+{
+    DetectorId = "some example string",
+    ThreatEntitySetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetThreatEntitySetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9755,6 +13786,8 @@ catch (ApiException<GetThreatEntitySetError> ex)
 **OnSuccess**: <code>[GetThreatEntitySetResponse](src/AmazonGuardduty/Models/GetThreatEntitySetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetThreatEntitySetError](src/AmazonGuardduty/Errors/GetThreatEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetThreatEntitySetResponse, GetThreatEntitySetError&gt;&gt; GetThreatEntitySetAsResult(GetThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9806,6 +13839,33 @@ catch (ApiException<ListThreatEntitySetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatentityset.ListThreatEntitySetsAsResult(new ListThreatEntitySetsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListThreatEntitySetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9824,6 +13884,8 @@ catch (ApiException<ListThreatEntitySetsError> ex)
 **OnSuccess**: <code>[ListThreatEntitySetsResponse](src/AmazonGuardduty/Models/ListThreatEntitySetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListThreatEntitySetsError](src/AmazonGuardduty/Errors/ListThreatEntitySetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListThreatEntitySetsResponse, ListThreatEntitySetsError&gt;&gt; ListThreatEntitySetsAsResult(ListThreatEntitySetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9876,6 +13938,34 @@ catch (ApiException<UpdateThreatEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatentityset.UpdateThreatEntitySetAsResult(new UpdateThreatEntitySetRequest
+{
+    DetectorId = "some example string",
+    ThreatEntitySetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9894,6 +13984,8 @@ catch (ApiException<UpdateThreatEntitySetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateThreatEntitySetError](src/AmazonGuardduty/Errors/UpdateThreatEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateThreatEntitySetError&gt;&gt; UpdateThreatEntitySetAsResult(UpdateThreatEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9949,6 +14041,33 @@ catch (ApiException<CreateThreatIntelSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatintelset.CreateThreatIntelSet2AsResult(new CreateThreatIntelSet2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateThreatIntelSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9967,6 +14086,8 @@ catch (ApiException<CreateThreatIntelSet2Error> ex)
 **OnSuccess**: <code>[CreateThreatIntelSetResponse](src/AmazonGuardduty/Models/CreateThreatIntelSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateThreatIntelSet2Error](src/AmazonGuardduty/Errors/CreateThreatIntelSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateThreatIntelSetResponse, CreateThreatIntelSet2Error&gt;&gt; CreateThreatIntelSet2AsResult(CreateThreatIntelSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10019,6 +14140,34 @@ catch (ApiException<DeleteThreatIntelSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatintelset.DeleteThreatIntelSet2AsResult(new DeleteThreatIntelSet2Request
+{
+    DetectorId = "some example string",
+    ThreatIntelSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10037,6 +14186,8 @@ catch (ApiException<DeleteThreatIntelSet2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteThreatIntelSet2Error](src/AmazonGuardduty/Errors/DeleteThreatIntelSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteThreatIntelSet2Error&gt;&gt; DeleteThreatIntelSet2AsResult(DeleteThreatIntelSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10089,6 +14240,34 @@ catch (ApiException<GetThreatIntelSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatintelset.GetThreatIntelSet2AsResult(new GetThreatIntelSet2Request
+{
+    DetectorId = "some example string",
+    ThreatIntelSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetThreatIntelSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10107,6 +14286,8 @@ catch (ApiException<GetThreatIntelSet2Error> ex)
 **OnSuccess**: <code>[GetThreatIntelSetResponse](src/AmazonGuardduty/Models/GetThreatIntelSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetThreatIntelSet2Error](src/AmazonGuardduty/Errors/GetThreatIntelSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetThreatIntelSetResponse, GetThreatIntelSet2Error&gt;&gt; GetThreatIntelSet2AsResult(GetThreatIntelSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10158,6 +14339,33 @@ catch (ApiException<ListThreatIntelSets2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatintelset.ListThreatIntelSets2AsResult(new ListThreatIntelSets2Request
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListThreatIntelSetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10176,6 +14384,8 @@ catch (ApiException<ListThreatIntelSets2Error> ex)
 **OnSuccess**: <code>[ListThreatIntelSetsResponse](src/AmazonGuardduty/Models/ListThreatIntelSetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListThreatIntelSets2Error](src/AmazonGuardduty/Errors/ListThreatIntelSets2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListThreatIntelSetsResponse, ListThreatIntelSets2Error&gt;&gt; ListThreatIntelSets2AsResult(ListThreatIntelSets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10228,6 +14438,34 @@ catch (ApiException<UpdateThreatIntelSet2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Threatintelset.UpdateThreatIntelSet2AsResult(new UpdateThreatIntelSet2Request
+{
+    DetectorId = "some example string",
+    ThreatIntelSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10246,6 +14484,8 @@ catch (ApiException<UpdateThreatIntelSet2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateThreatIntelSet2Error](src/AmazonGuardduty/Errors/UpdateThreatIntelSet2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateThreatIntelSet2Error&gt;&gt; UpdateThreatIntelSet2AsResult(UpdateThreatIntelSet2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10301,6 +14541,33 @@ catch (ApiException<CreateTrustedEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustedentityset.CreateTrustedEntitySetAsResult(new CreateTrustedEntitySetRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateTrustedEntitySetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10319,6 +14586,8 @@ catch (ApiException<CreateTrustedEntitySetError> ex)
 **OnSuccess**: <code>[CreateTrustedEntitySetResponse](src/AmazonGuardduty/Models/CreateTrustedEntitySetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[CreateTrustedEntitySetError](src/AmazonGuardduty/Errors/CreateTrustedEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateTrustedEntitySetResponse, CreateTrustedEntitySetError&gt;&gt; CreateTrustedEntitySetAsResult(CreateTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10371,6 +14640,34 @@ catch (ApiException<DeleteTrustedEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustedentityset.DeleteTrustedEntitySetAsResult(new DeleteTrustedEntitySetRequest
+{
+    DetectorId = "some example string",
+    TrustedEntitySetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10389,6 +14686,8 @@ catch (ApiException<DeleteTrustedEntitySetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[DeleteTrustedEntitySetError](src/AmazonGuardduty/Errors/DeleteTrustedEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteTrustedEntitySetError&gt;&gt; DeleteTrustedEntitySetAsResult(DeleteTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10441,6 +14740,34 @@ catch (ApiException<GetTrustedEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustedentityset.GetTrustedEntitySetAsResult(new GetTrustedEntitySetRequest
+{
+    DetectorId = "some example string",
+    TrustedEntitySetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTrustedEntitySetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10459,6 +14786,8 @@ catch (ApiException<GetTrustedEntitySetError> ex)
 **OnSuccess**: <code>[GetTrustedEntitySetResponse](src/AmazonGuardduty/Models/GetTrustedEntitySetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[GetTrustedEntitySetError](src/AmazonGuardduty/Errors/GetTrustedEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTrustedEntitySetResponse, GetTrustedEntitySetError&gt;&gt; GetTrustedEntitySetAsResult(GetTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10510,6 +14839,33 @@ catch (ApiException<ListTrustedEntitySetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustedentityset.ListTrustedEntitySetsAsResult(new ListTrustedEntitySetsRequest
+{
+    DetectorId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTrustedEntitySetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10528,6 +14884,8 @@ catch (ApiException<ListTrustedEntitySetsError> ex)
 **OnSuccess**: <code>[ListTrustedEntitySetsResponse](src/AmazonGuardduty/Models/ListTrustedEntitySetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[ListTrustedEntitySetsError](src/AmazonGuardduty/Errors/ListTrustedEntitySetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTrustedEntitySetsResponse, ListTrustedEntitySetsError&gt;&gt; ListTrustedEntitySetsAsResult(ListTrustedEntitySetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10580,6 +14938,34 @@ catch (ApiException<UpdateTrustedEntitySetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Trustedentityset.UpdateTrustedEntitySetAsResult(new UpdateTrustedEntitySetRequest
+{
+    DetectorId = "some example string",
+    TrustedEntitySetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10598,6 +14984,8 @@ catch (ApiException<UpdateTrustedEntitySetError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGuardduty/Core/Exceptions/ApiException.cs)&lt;[UpdateTrustedEntitySetError](src/AmazonGuardduty/Errors/UpdateTrustedEntitySetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateTrustedEntitySetError&gt;&gt; UpdateTrustedEntitySetAsResult(UpdateTrustedEntitySetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
